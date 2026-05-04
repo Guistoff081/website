@@ -1,0 +1,18 @@
+class <%= class_name %> < ApplicationRecord
+<% rich_text_attributes.each do |attr| -%>
+  has_rich_text :<%= attr.name %>
+<% end -%>
+
+  validates :title, presence: true
+  validates :slug, presence: true, uniqueness: true
+
+  scope :ordered, -> { order(created_at: :desc) }
+
+  before_validation :generate_slug, if: -> { slug.blank? && title.present? }
+
+  private
+
+  def generate_slug
+    self.slug = title.parameterize
+  end
+end

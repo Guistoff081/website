@@ -1,0 +1,75 @@
+module Admin
+  class <%= class_name.pluralize %>Controller < BaseController
+    before_action :set_<%= singular_name %>, only: %i[edit update destroy]
+
+    def index
+      @<%= plural_name %> = <%= class_name %>.ordered
+    end
+
+    def new
+      @<%= singular_name %> = <%= class_name %>.new
+    end
+
+    def create
+      @<%= singular_name %> = <%= class_name %>.new(<%= singular_name %>_params)
+
+      if @<%= singular_name %>.save
+        respond_to do |format|
+          format.turbo_stream do
+            render turbo_stream: [
+              turbo_stream.append("<%= plural_name %>", partial: "admin/<%= plural_name %>/<%= singular_name %>", locals: { <%= singular_name %>: @<%= singular_name %> }),
+              turbo_stream.update("new_<%= singular_name %>", ""),
+              turbo_stream.prepend("flash-messages", partial: "shared/flash", locals: { message: "<%= human_name %> created.", type: "notice" })
+            ]
+          end
+          format.html { redirect_to admin_<%= plural_name %>_path, notice: "<%= human_name %> created." }
+        end
+      else
+        render :new, status: :unprocessable_entity
+      end
+    end
+
+    def edit
+    end
+
+    def update
+      if @<%= singular_name %>.update(<%= singular_name %>_params)
+        respond_to do |format|
+          format.turbo_stream do
+            render turbo_stream: [
+              turbo_stream.replace(dom_id(@<%= singular_name %>), partial: "admin/<%= plural_name %>/<%= singular_name %>", locals: { <%= singular_name %>: @<%= singular_name %> }),
+              turbo_stream.prepend("flash-messages", partial: "shared/flash", locals: { message: "<%= human_name %> updated.", type: "notice" })
+            ]
+          end
+          format.html { redirect_to admin_<%= plural_name %>_path, notice: "<%= human_name %> updated." }
+        end
+      else
+        render :edit, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      @<%= singular_name %>.destroy
+
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.remove(dom_id(@<%= singular_name %>)),
+            turbo_stream.prepend("flash-messages", partial: "shared/flash", locals: { message: "<%= human_name %> deleted.", type: "notice" })
+          ]
+        end
+        format.html { redirect_to admin_<%= plural_name %>_path, notice: "<%= human_name %> deleted.", status: :see_other }
+      end
+    end
+
+    private
+
+    def set_<%= singular_name %>
+      @<%= singular_name %> = <%= class_name %>.find(params[:id])
+    end
+
+    def <%= singular_name %>_params
+      params.expect(<%= singular_name %>: [<%= strong_param_fields.map { |f| ":#{f}" }.join(", ") %>])
+    end
+  end
+end

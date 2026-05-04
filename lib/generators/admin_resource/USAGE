@@ -1,0 +1,28 @@
+Description:
+  Generates an admin resource with model, migration, controller, and views
+  following the portfolio's Hotwire patterns (Turbo Frames, Stimulus auto-slug,
+  turbo_stream responses, abyss-themed UI).
+
+  Every resource automatically gets `title` (string) and `slug` (string, unique index).
+  Use `rich_text` type for ActionText fields (stored via has_rich_text, not in migration).
+
+Example:
+  bin/rails generate admin_resource Project description:text tags:string position:integer published:boolean body:rich_text
+
+  This will create:
+    - db/migrate/TIMESTAMP_create_projects.rb
+    - app/models/project.rb
+    - app/controllers/admin/projects_controller.rb
+    - app/views/admin/projects/index.html.erb
+    - app/views/admin/projects/new.html.erb
+    - app/views/admin/projects/edit.html.erb
+    - app/views/admin/projects/_form.html.erb
+    - app/views/admin/projects/_project.html.erb
+    - test/fixtures/projects.yml
+
+  After generation, add to config/routes.rb:
+    namespace :admin do
+      resources :projects
+    end
+
+  And add a sidebar link in app/views/layouts/admin.html.erb.

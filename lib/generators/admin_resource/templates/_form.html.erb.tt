@@ -1,0 +1,62 @@
+<%%= form_with model: [:admin, <%= singular_name %>], class: "space-y-6 max-w-3xl", data: { controller: "auto-slug" } do |form| %>
+  <%% if <%= singular_name %>.errors.any? %>
+    <div class="alert alert-error">
+      <div>
+        <p class="font-bold"><%%= pluralize(<%= singular_name %>.errors.count, "error") %> prevented saving:</p>
+        <ul class="list-disc list-inside text-sm mt-1">
+          <%% <%= singular_name %>.errors.full_messages.each do |msg| %>
+            <li><%%= msg %></li>
+          <%% end %>
+        </ul>
+      </div>
+    </div>
+  <%% end %>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Details</legend>
+
+    <div class="form-control w-full">
+      <%%= form.label :title, class: "label" %>
+      <%%= form.text_field :title, class: "input input-bordered w-full", placeholder: "<%= human_name %> title", data: { auto_slug_target: "title", action: "input->auto-slug#generateSlug" } %>
+    </div>
+
+    <div class="form-control w-full mt-4">
+      <%%= form.label :slug, class: "label" %>
+      <%%= form.text_field :slug, class: "input input-bordered w-full font-mono text-sm", placeholder: "auto-generated-from-title", data: { auto_slug_target: "slug", action: "input->auto-slug#lockSlug" } %>
+      <div class="label"><span class="label-text-alt opacity-50">Leave blank to auto-generate from title</span></div>
+    </div>
+<% regular_attributes.each do |attr| -%>
+
+<% if attr.type == "boolean" -%>
+    <div class="form-control mt-4">
+      <label class="label cursor-pointer justify-start gap-3">
+        <%%= form.check_box :<%= attr.name %>, class: "<%= field_class(attr) %>" %>
+        <span class="label-text"><%= attr.name.humanize %></span>
+      </label>
+    </div>
+<% else -%>
+    <div class="form-control w-full mt-4">
+      <%%= form.label :<%= attr.name %>, class: "label" %>
+      <%%= form.<%= field_helper(attr) %> :<%= attr.name %>, class: "<%= field_class(attr) %>"<%= ', rows: 3' if attr.type == "text" %> %>
+    </div>
+<% end -%>
+<% end -%>
+  </fieldset>
+<% if rich_text_attributes.any? -%>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Content</legend>
+<% rich_text_attributes.each do |attr| -%>
+    <div class="form-control w-full">
+      <%%= form.label :<%= attr.name %>, class: "label" %>
+      <%%= form.rich_text_area :<%= attr.name %>, class: "min-h-[300px]" %>
+    </div>
+<% end -%>
+  </fieldset>
+<% end -%>
+
+  <div class="flex gap-3">
+    <%%= form.submit class: "btn btn-primary btn-soft kine-btn" %>
+    <%%= link_to "Cancel", admin_<%= plural_name %>_path, class: "btn btn-ghost" %>
+  </div>
+<%% end %>

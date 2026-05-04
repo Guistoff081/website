@@ -1,0 +1,15 @@
+one:
+  title: SaberPay
+  slug: saberpay
+  description: Fintech SaaS platform
+  tags: Fintech, Rails
+  position: 1
+  published: true
+
+two:
+  title: Classepay
+  slug: classepay
+  description: Unified checkout platform
+  tags: Payments, TypeScript
+  position: 2
+  published: false

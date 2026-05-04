@@ -1,0 +1,35 @@
+one:
+  title: Sample <%= human_name %> One
+  slug: sample-<%= singular_name.dasherize %>-one
+<% regular_attributes.each do |attr| -%>
+<% case attr.type -%>
+<% when "text" -%>
+  <%= attr.name %>: "Sample text content for one"
+<% when "integer" -%>
+  <%= attr.name %>: 1
+<% when "boolean" -%>
+  <%= attr.name %>: true
+<% when "datetime" -%>
+  <%= attr.name %>: <%%= 1.day.ago.to_fs(:db) %>
+<% else -%>
+  <%= attr.name %>: "sample-value-one"
+<% end -%>
+<% end -%>
+
+two:
+  title: Sample <%= human_name %> Two
+  slug: sample-<%= singular_name.dasherize %>-two
+<% regular_attributes.each do |attr| -%>
+<% case attr.type -%>
+<% when "text" -%>
+  <%= attr.name %>: "Sample text content for two"
+<% when "integer" -%>
+  <%= attr.name %>: 2
+<% when "boolean" -%>
+  <%= attr.name %>: false
+<% when "datetime" -%>
+  <%= attr.name %>: <%%= 2.days.ago.to_fs(:db) %>
+<% else -%>
+  <%= attr.name %>: "sample-value-two"
+<% end -%>
+<% end -%>

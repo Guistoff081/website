@@ -1,0 +1,35 @@
+<section class="hero-abyss">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: "Resume and experience highlights", subtitle: "Snapshot das experiencias e resultados em engenharia fullstack para produtos digitais.", signal: "resume / profile" %>
+
+    <div class="mt-10 grid lg:grid-cols-3 gap-4">
+      <div class="card card-border glass-panel lg:col-span-2">
+        <div class="card-body">
+          <h2 class="card-title text-secondary">Highlights</h2>
+          <div class="mt-2 space-y-4">
+            <div class="case-card card card-border">
+              <div class="card-body p-5">
+                <div class="signal-line mb-1">senior fullstack engineer</div>
+                <p class="text-sm opacity-80">Construcao de plataformas SaaS/fintech com foco em estabilidade, billing e experiencia de usuario.</p>
+              </div>
+            </div>
+            <div class="case-card card card-border">
+              <div class="card-body p-5">
+                <div class="signal-line mb-1">architecture and delivery</div>
+                <p class="text-sm opacity-80">Definicao de boundaries, padroes de codigo, releases previsiveis e melhoria continua de performance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-border process-card">
+        <div class="card-body">
+          <h3 class="card-title process-title">Download</h3>
+          <p class="text-sm opacity-80">Anexe seu CV em PDF neste caminho depois: <code>public/resume.pdf</code>.</p>
+          <a class="btn btn-primary btn-soft mt-2" href="/resume.pdf">Baixar CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+<%= turbo_frame_tag "dashboard_stats" do %>
+  <div class="stats stats-vertical sm:stats-horizontal glass-panel shadow w-full mb-8">
+    <div class="stat">
+      <div class="stat-title text-base-content/60">Case Studies</div>
+      <div class="stat-value text-primary"><%= @case_studies_count %></div>
+      <div class="stat-desc opacity-70">total entries</div>
+    </div>
+    <div class="stat">
+      <div class="stat-title text-base-content/60">Posts</div>
+      <div class="stat-value text-secondary"><%= @posts_count %></div>
+      <div class="stat-desc opacity-70">total entries</div>
+    </div>
+    <div class="stat">
+      <div class="stat-title text-base-content/60">Drafts</div>
+      <div class="stat-value text-accent"><%= @drafts_count %></div>
+      <div class="stat-desc opacity-70">unpublished posts</div>
+    </div>
+  </div>
+<% end %>

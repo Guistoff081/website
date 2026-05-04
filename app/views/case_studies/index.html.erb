@@ -1,0 +1,28 @@
+<section class="hero-abyss">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: "Case studies from real production contexts", subtitle: "Projetos com impacto mensuravel em pagamentos, operacao e experiencia B2B.", signal: "cases / selected" %>
+
+    <div class="mt-10 grid md:grid-cols-2 gap-4">
+      <% @case_studies.each_with_index do |cs, i| %>
+        <article id="<%= cs.slug %>" class="card card-border case-card <%= 'md:col-span-2' if i == @case_studies.size - 1 && @case_studies.size.odd? %>">
+          <div class="card-body">
+            <div class="signal-line"><%= cs.tags.to_s.split(",").first(2).map(&:strip).map(&:downcase).join(" / ") %></div>
+            <h2 class="card-title text-primary"><%= cs.title %></h2>
+            <p class="opacity-80"><%= cs.description %></p>
+            <div class="card-actions mt-2">
+              <% cs.tags.to_s.split(",").each do |tag| %>
+                <span class="badge badge-soft badge-secondary"><%= tag.strip %></span>
+              <% end %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section class="pb-16 pt-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <%= render "shared/cta", title: "Want your product to be the next case?", body: "Posso ajudar a desenhar e implementar a proxima versao da sua plataforma com foco em entrega e confiabilidade.", primary_label: "Iniciar conversa", primary_path: contact_path, secondary_label: "Ver perfil", secondary_href: "https://www.linkedin.com/in/elisson-g/" %>
+  </div>
+</section>

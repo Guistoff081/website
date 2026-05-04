@@ -1,0 +1,31 @@
+<div class="max-w-5xl">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <div class="eyebrow-ascii">admin :: case studies</div>
+      <h1 class="text-3xl font-bold font-[Space_Grotesk] tracking-tight">Case Studies</h1>
+    </div>
+    <%= link_to "New Case Study", new_admin_case_study_path, class: "btn btn-primary btn-soft kine-btn", data: { turbo_frame: "new_case_study" } %>
+  </div>
+
+  <%= turbo_frame_tag "new_case_study" %>
+
+  <% if @case_studies.any? %>
+    <div class="glass-panel rounded-xl overflow-hidden">
+      <div class="grid grid-cols-[60px_1fr_1fr_100px_120px] gap-4 px-4 py-3 border-b border-base-300">
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider">Pos</div>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider">Title</div>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider">Tags</div>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider">Status</div>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider text-right">Actions</div>
+      </div>
+      <div id="case_studies">
+        <%= render @case_studies %>
+      </div>
+    </div>
+  <% else %>
+    <div class="card card-border glass-panel text-center py-12">
+      <p class="opacity-60 font-mono text-sm">No case studies yet.</p>
+      <%= link_to "Create your first", new_admin_case_study_path, class: "btn btn-primary btn-soft btn-sm mt-4 kine-btn" %>
+    </div>
+  <% end %>
+</div>

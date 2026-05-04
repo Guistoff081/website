@@ -1,0 +1,8 @@
+<%%= turbo_frame_tag "new_<%= singular_name %>" do %>
+  <div class="max-w-4xl">
+    <div class="eyebrow-ascii">admin :: <%= plural_name.tr("_", " ") %> :: new</div>
+    <h1 class="text-3xl font-bold font-[Space_Grotesk] tracking-tight mb-8">New <%= human_name %></h1>
+
+    <%%= render "form", <%= singular_name %>: @<%= singular_name %> %>
+  </div>
+<%% end %>

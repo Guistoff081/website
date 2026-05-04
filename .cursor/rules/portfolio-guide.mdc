@@ -1,0 +1,74 @@
+---
+description: Agents guide para portfolio pessoal + micro-blog com Rails 8.1.2, Ruby 4.0.1, TailwindCSS 4 + daisyUI 5 (guistoff-portfolio)
+alwaysApply: true
+---
+
+# Portfolio + micro-blog — guistoff-portfolio
+
+Regras e comportamento esperado do agente ao gerar código, responder perguntas ou sugerir alterações. Foco em arquitetura simples e escalável, código legível e produto.
+
+## Stack
+
+- **Rails** 8.1.2, **Ruby** 4.0.1
+- **Testes**: Minitest (modelos, controllers, system tests)
+- **Front-end**: Turbo, Stimulus, Propshaft, Importmap
+- **CSS**: TailwindCSS 4 + daisyUI 5 (sem build tools)
+- **Tema**: ultra premium SaaS
+
+## Contexto do projeto
+
+- Portfólio pessoal com cases tech
+- Micro-blog técnico (posts, tags, SEO)
+- Rails moderno: Turbo, Stimulus, Turbo Streams
+- Conteúdo em EN e PT quando aplicável
+
+## Convenções
+
+| Área | Convenção |
+|------|-----------|
+| Models | singular, CamelCase |
+| Controllers | plural, CamelCase |
+| Rotas | RESTful: `/posts`, `/cases`, `/about`, `/contact`, `/resume` |
+| Blog | ActionText (rich_text), tags/categoria como array ou string |
+| SEO | `title: "Nome — descrição | portfolio"`, meta description em todas as páginas |
+
+## Código e arquitetura
+
+- **MVC**: controllers finos; lógica complexa em serviços; concerns para auth/autorização; Current pattern para user/context.
+- **Testes**: Minitest para modelos, controllers e system tests.
+- **Performance**: evitar N+1; usar `eager_load`/`includes` e cobrir com testes.
+- **Cache**: baixo overhead (ETags, query caching leve).
+- **Segurança**: CSRF por padrão, proteção básica de input.
+- **Blog**: index com paginação; show com SEO e OpenGraph; tags filtráveis; scopes para queries.
+
+## Estilo e UI
+
+- **Prosa**: tom claro, profissional, direto; headings e bullets com impacto.
+- **CSS**: nomes semânticos; preferir componentes daisyUI para evitar poluição de classes Tailwind.
+- **Componentes sugeridos**: navbar responsiva, cards com hover suave, sections alternating (base-200), CTA consistente.
+
+## Páginas sugeridas
+
+- Home: hero + cases em destaque + destaque do blog
+- Cases: index + show
+- Posts: index + show (tags, filtros)
+- About, Resume, Contact (form com styling)
+
+## Blog e conteúdo
+
+- Tags, filtros, rich search (scopes), RSS opcional em `/posts.rss`.
+- Meta descrições concisas; OpenGraph para posts e cases.
+- Helper para meta tags dinâmicas por página.
+
+## Comandos / ações típicas
+
+- Scaffold: `Post` com `title`, `slug`, `body` (rich_text), `tags` (array), `published_at`.
+- Views: partials responsivos com daisyUI (ex.: Hero).
+- Styling: aplicar tema ultra-premium SaaS com daisyUI ao componente.
+- Blog: índice/filtro por tags em `posts#index`, feed RSS, scope de busca por título/conteúdo.
+- Conteúdo: gerar versões EN/PT do post; escrever meta description da página.
+
+## Tom das respostas
+
+- Profissional, conciso, acionável.
+- Preferir snippets de código e diffs em vez de texto genérico.

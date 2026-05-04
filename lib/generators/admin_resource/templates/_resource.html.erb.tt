@@ -1,0 +1,26 @@
+<%%= turbo_frame_tag dom_id(<%= singular_name %>) do %>
+  <div class="grid grid-cols-[1fr<%= table_columns.map { |_| "_1fr" }.join %>_120px] items-center gap-4 px-4 py-3 border-b border-base-300/50 hover:bg-base-300/20">
+    <div class="font-semibold"><%%= <%= singular_name %>.title %></div>
+<% table_columns.each do |attr| -%>
+<% if attr.type == "boolean" -%>
+    <div>
+      <%% if <%= singular_name %>.<%= attr.name %>? %>
+        <span class="badge badge-soft badge-success">Yes</span>
+      <%% else %>
+        <span class="badge badge-soft badge-warning">No</span>
+      <%% end %>
+    </div>
+<% elsif attr.type == "datetime" -%>
+    <div class="font-mono text-sm opacity-60">
+      <%%= <%= singular_name %>.<%= attr.name %>&.strftime("%Y-%m-%d %H:%M") || "—" %>
+    </div>
+<% else -%>
+    <div class="text-sm opacity-80 truncate"><%%= <%= singular_name %>.<%= attr.name %> %></div>
+<% end -%>
+<% end -%>
+    <div class="flex gap-2 justify-end">
+      <%%= link_to "Edit", edit_admin_<%= singular_name %>_path(<%= singular_name %>), class: "btn btn-ghost btn-xs" %>
+      <%%= button_to "Delete", admin_<%= singular_name %>_path(<%= singular_name %>), method: :delete, class: "btn btn-ghost btn-xs text-error/80", data: { turbo_confirm: "Delete this <%= human_name.downcase %>?" } %>
+    </div>
+  </div>
+<%% end %>

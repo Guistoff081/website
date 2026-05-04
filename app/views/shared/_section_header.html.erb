@@ -1,0 +1,19 @@
+<% title = local_assigns.fetch(:title) %>
+<% subtitle = local_assigns[:subtitle] %>
+<% signal = local_assigns[:signal] %>
+
+<div class="max-w-3xl">
+  <% if signal.present? %>
+    <div class="eyebrow-ascii mb-3"><%= signal %></div>
+  <% end %>
+
+  <h1 class="hero-title text-4xl sm:text-5xl">
+    <%= title %>
+  </h1>
+
+  <% if subtitle.present? %>
+    <p class="hero-sub mt-4">
+      <%= subtitle %>
+    </p>
+  <% end %>
+</div>

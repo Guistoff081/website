@@ -1,0 +1,20 @@
+<% title = local_assigns.fetch(:title) %>
+<% body = local_assigns.fetch(:body) %>
+<% primary_label = local_assigns.fetch(:primary_label) %>
+<% primary_path = local_assigns.fetch(:primary_path) %>
+<% secondary_label = local_assigns[:secondary_label] %>
+<% secondary_href = local_assigns[:secondary_href] %>
+
+<div class="card card-border glass-panel">
+  <div class="card-body">
+    <div class="eyebrow-ascii mb-3">signal open</div>
+    <h2 class="card-title text-secondary text-2xl"><%= title %></h2>
+    <p class="opacity-80"><%= body %></p>
+    <div class="card-actions">
+      <%= link_to primary_label, primary_path, class: "btn btn-primary btn-soft kine-btn" %>
+      <% if secondary_label.present? && secondary_href.present? %>
+        <%= link_to secondary_label, secondary_href, class: "btn btn-ghost" %>
+      <% end %>
+    </div>
+  </div>
+</div>

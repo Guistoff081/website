@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="guistoff">
+  <head>
+    <title>Admin — Guistoff081</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="/icon.png" type="image/png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="antialiased">
+    <div class="drawer lg:drawer-open">
+      <input id="admin-drawer" type="checkbox" class="drawer-toggle">
+
+      <div class="drawer-content flex flex-col min-h-screen">
+        <!-- Top bar (mobile) -->
+        <div class="navbar nav-abyss border-b lg:hidden">
+          <label for="admin-drawer" class="btn btn-ghost btn-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z"/>
+            </svg>
+          </label>
+          <span class="font-mono text-primary text-sm">admin panel</span>
+        </div>
+
+        <!-- Main content -->
+        <main class="flex-1 p-6 lg:p-8">
+          <div id="flash-messages" class="space-y-2 mb-6">
+            <% if notice = flash[:notice] %>
+              <%= render "shared/flash", message: notice, type: "notice" %>
+            <% end %>
+
+            <% if alert = flash[:alert] %>
+              <%= render "shared/flash", message: alert, type: "alert" %>
+            <% end %>
+          </div>
+
+          <%= yield %>
+        </main>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="drawer-side z-40">
+        <label for="admin-drawer" class="drawer-overlay"></label>
+        <aside class="menu bg-base-200 border-r border-base-300 w-64 min-h-full p-4">
+          <div class="mb-6 px-2">
+            <span class="brand-wave">
+              <span class="cut">Guistoff</span><span class="id">081</span>
+            </span>
+            <div class="font-mono text-xs text-primary/70 mt-1">admin panel</div>
+          </div>
+
+          <ul class="space-y-1">
+            <li>
+              <%= link_to admin_root_path, class: "flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-base-300/50 #{'bg-base-300/30 text-primary' if controller_path == 'admin/dashboard'}" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                Dashboard
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_case_studies_path, class: "flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-base-300/50 #{'bg-base-300/30 text-primary' if controller_path == 'admin/case_studies'}" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+                Case Studies
+              <% end %>
+            </li>
+            <li>
+              <%= link_to admin_posts_path, class: "flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-base-300/50 #{'bg-base-300/30 text-primary' if controller_path == 'admin/posts'}" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"/><path d="M15 7h1a2 2 0 012 2v5.5a1.5 1.5 0 01-3 0V7z"/></svg>
+                Posts
+              <% end %>
+            </li>
+          </ul>
+
+          <div class="divider my-4"></div>
+
+          <ul class="space-y-1">
+            <li>
+              <%= link_to root_path, class: "flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-base-300/50 text-sm opacity-70" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.707-10.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L9.414 11H13a1 1 0 100-2H9.414l1.293-1.293z" clip-rule="evenodd"/></svg>
+                Back to site
+              <% end %>
+            </li>
+            <li>
+              <%= button_to session_path, method: :delete, class: "flex items-center gap-2 rounded-lg px-3 py-2 hover:bg-error/20 text-sm text-error/80 w-full" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V4a1 1 0 00-1-1H3zm11 4.414l-1.293-1.293a1 1 0 00-1.414 1.414L12.586 9H7a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414L14 12.414A2 2 0 0014 9.586z" clip-rule="evenodd"/></svg>
+                Logout
+              <% end %>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+    <!-- Confirm dialog (used by Turbo.config.forms.confirm override) -->
+    <dialog id="confirm-dialog" class="modal">
+      <div class="modal-box glass-panel">
+        <p data-confirm-message class="py-4 text-base-content"></p>
+        <div class="modal-action">
+          <button data-confirm-cancel class="btn btn-ghost">Cancel</button>
+          <button data-confirm-accept class="btn btn-error btn-soft">Confirm</button>
+        </div>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+  </body>
+</html>

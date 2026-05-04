@@ -1,0 +1,45 @@
+<div class="navbar nav-abyss sticky top-0 z-50 border-b">
+  <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+    <div class="flex w-full items-center">
+      <div class="navbar-start">
+        <%= link_to root_path, class: "btn btn-ghost hover:bg-base-300/20" do %>
+          <span class="brand-wave">
+            <span class="cut">Guistoff</span><span class="id">081</span>
+          </span>
+        <% end %>
+      </div>
+
+      <div class="navbar-center hidden md:flex">
+        <ul class="menu menu-horizontal px-1 gap-1">
+          <li><%= link_to "Cases", cases_path, class: "abyss-link" %></li>
+          <li><%= link_to "Sobre", about_path, class: "abyss-link" %></li>
+          <li><%= link_to "CV", resume_path, class: "abyss-link" %></li>
+          <li><%= link_to "Contato", contact_path, class: "abyss-link" %></li>
+        </ul>
+      </div>
+
+      <div class="navbar-end gap-2">
+        <a class="btn btn-primary btn-soft kine-btn hidden sm:inline-flex" href="<%= contact_path %>">
+          Vamos conversar
+        </a>
+
+        <div class="dropdown dropdown-end md:hidden">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-circle hover:bg-base-300/25">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z"/>
+            </svg>
+          </div>
+          <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-200 rounded-box w-52 border border-base-300">
+            <li><%= link_to "Cases", cases_path %></li>
+            <li><%= link_to "Sobre", about_path %></li>
+            <li><%= link_to "CV", resume_path %></li>
+            <li><%= link_to "Contato", contact_path %></li>
+            <li class="mt-1">
+              <%= link_to "Vamos conversar", contact_path, class: "btn btn-primary btn-soft btn-sm w-full" %>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

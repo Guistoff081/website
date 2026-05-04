@@ -1,0 +1,24 @@
+<%= turbo_frame_tag dom_id(post) do %>
+  <div class="grid grid-cols-[1fr_1fr_100px_160px_120px] items-center gap-4 px-4 py-3 border-b border-base-300/50 hover:bg-base-300/20">
+    <div class="font-semibold"><%= post.title %></div>
+    <div>
+      <% post.tags.to_s.split(",").each do |tag| %>
+        <span class="badge badge-soft badge-sm badge-secondary"><%= tag.strip %></span>
+      <% end %>
+    </div>
+    <div>
+      <% if post.published? %>
+        <span class="badge badge-soft badge-success">Published</span>
+      <% else %>
+        <span class="badge badge-soft badge-warning">Draft</span>
+      <% end %>
+    </div>
+    <div class="font-mono text-sm opacity-60">
+      <%= post.published_at&.strftime("%Y-%m-%d %H:%M") || "—" %>
+    </div>
+    <div class="flex gap-2 justify-end">
+      <%= link_to "Edit", edit_admin_post_path(post), class: "btn btn-ghost btn-xs" %>
+      <%= button_to "Delete", admin_post_path(post), method: :delete, class: "btn btn-ghost btn-xs text-error/80", data: { turbo_confirm: "Delete this post?" } %>
+    </div>
+  </div>
+<% end %>

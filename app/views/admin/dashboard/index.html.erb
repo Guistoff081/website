@@ -1,0 +1,42 @@
+<div class="max-w-4xl">
+  <div class="eyebrow-ascii">admin :: dashboard</div>
+  <h1 class="text-3xl font-bold font-[Space_Grotesk] tracking-tight mb-8">Dashboard</h1>
+
+  <%= turbo_frame_tag "dashboard_stats", src: admin_dashboard_stats_path, loading: :lazy do %>
+    <div class="stats stats-vertical sm:stats-horizontal glass-panel shadow w-full mb-8 animate-pulse">
+      <div class="stat">
+        <div class="stat-title text-base-content/60">Case Studies</div>
+        <div class="stat-value text-primary">&mdash;</div>
+        <div class="stat-desc opacity-70">total entries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-title text-base-content/60">Posts</div>
+        <div class="stat-value text-secondary">&mdash;</div>
+        <div class="stat-desc opacity-70">total entries</div>
+      </div>
+      <div class="stat">
+        <div class="stat-title text-base-content/60">Drafts</div>
+        <div class="stat-value text-accent">&mdash;</div>
+        <div class="stat-desc opacity-70">unpublished posts</div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <%= link_to new_admin_case_study_path, class: "card card-border case-card" do %>
+      <div class="card-body">
+        <div class="signal-line">create</div>
+        <h2 class="card-title text-primary">New Case Study</h2>
+        <p class="opacity-70 text-sm">Add a new project to the portfolio</p>
+      </div>
+    <% end %>
+
+    <%= link_to new_admin_post_path, class: "card card-border case-card" do %>
+      <div class="card-body">
+        <div class="signal-line">create</div>
+        <h2 class="card-title text-secondary">New Post</h2>
+        <p class="opacity-70 text-sm">Write a new blog entry</p>
+      </div>
+    <% end %>
+  </div>
+</div>

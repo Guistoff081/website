@@ -1,0 +1,11 @@
+one:
+  title: First Post
+  slug: first-post
+  tags: Rails, Ruby
+  published_at: 2026-01-15 10:00:00
+
+two:
+  title: Draft Post
+  slug: draft-post
+  tags: Tech
+  published_at:

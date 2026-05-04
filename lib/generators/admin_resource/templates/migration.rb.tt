@@ -1,0 +1,15 @@
+class Create<%= class_name.pluralize.delete("::") %> < ActiveRecord::Migration[8.0]
+  def change
+    create_table :<%= table_name %> do |t|
+      t.string :title, null: false
+      t.string :slug, null: false
+<% migration_attributes.each do |attr| -%>
+      t.<%= migration_type(attr) %> :<%= attr.name %><%= ", default: false" if attr.type == "boolean" %>
+<% end -%>
+
+      t.timestamps
+    end
+
+    add_index :<%= table_name %>, :slug, unique: true
+  end
+end

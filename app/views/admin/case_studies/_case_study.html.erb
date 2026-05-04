@@ -1,0 +1,22 @@
+<%= turbo_frame_tag dom_id(case_study) do %>
+  <div class="grid grid-cols-[60px_1fr_1fr_100px_120px] items-center gap-4 px-4 py-3 border-b border-base-300/50 hover:bg-base-300/20">
+    <div class="font-mono text-sm opacity-60"><%= case_study.position %></div>
+    <div class="font-semibold"><%= case_study.title %></div>
+    <div>
+      <% case_study.tags.to_s.split(",").each do |tag| %>
+        <span class="badge badge-soft badge-sm badge-secondary"><%= tag.strip %></span>
+      <% end %>
+    </div>
+    <div>
+      <% if case_study.published? %>
+        <span class="badge badge-soft badge-success">Published</span>
+      <% else %>
+        <span class="badge badge-soft badge-warning">Draft</span>
+      <% end %>
+    </div>
+    <div class="flex gap-2 justify-end">
+      <%= link_to "Edit", edit_admin_case_study_path(case_study), class: "btn btn-ghost btn-xs" %>
+      <%= button_to "Delete", admin_case_study_path(case_study), method: :delete, class: "btn btn-ghost btn-xs text-error/80", data: { turbo_confirm: "Delete this case study?" } %>
+    </div>
+  </div>
+<% end %>

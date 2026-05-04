@@ -1,0 +1,38 @@
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="card glass-panel w-full max-w-md">
+    <div class="card-body">
+      <div class="eyebrow-ascii mb-2">auth :: login</div>
+      <h1 class="card-title text-primary text-2xl font-[Space_Grotesk]">Sign in</h1>
+      <p class="opacity-60 text-sm mb-4">Access the admin panel</p>
+
+      <% if notice = flash[:notice] %>
+        <div class="alert alert-success mb-4">
+          <span><%= notice %></span>
+        </div>
+      <% end %>
+
+      <% if alert = flash[:alert] %>
+        <div class="alert alert-error mb-4">
+          <span><%= alert %></span>
+        </div>
+      <% end %>
+
+      <%= form_with url: session_url, class: "space-y-4" do |form| %>
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Email</span></label>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "admin@guistoff.dev", value: params[:email_address], class: "input input-bordered w-full" %>
+        </div>
+
+        <div class="form-control w-full">
+          <label class="label"><span class="label-text">Password</span></label>
+          <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "input input-bordered w-full" %>
+        </div>
+
+        <div class="flex items-center justify-between mt-6">
+          <%= form.submit "Sign in", class: "btn btn-primary btn-soft kine-btn" %>
+          <%= link_to "Forgot password?", new_password_path, class: "text-sm opacity-60 hover:text-primary transition-colors" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

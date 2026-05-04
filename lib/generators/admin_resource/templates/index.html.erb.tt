@@ -1,0 +1,31 @@
+<div class="max-w-5xl">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <div class="eyebrow-ascii">admin :: <%= plural_name.tr("_", " ") %></div>
+      <h1 class="text-3xl font-bold font-[Space_Grotesk] tracking-tight"><%= human_name.pluralize %></h1>
+    </div>
+    <%%= link_to "New <%= human_name %>", new_admin_<%= singular_name %>_path, class: "btn btn-primary btn-soft kine-btn", data: { turbo_frame: "new_<%= singular_name %>" } %>
+  </div>
+
+  <%%= turbo_frame_tag "new_<%= singular_name %>" %>
+
+  <%% if @<%= plural_name %>.any? %>
+    <div class="glass-panel rounded-xl overflow-hidden">
+      <div class="grid grid-cols-[1fr<%= table_columns.map { |_| "_1fr" }.join %>_120px] gap-4 px-4 py-3 border-b border-base-300">
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider">Title</div>
+<% table_columns.each do |attr| -%>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider"><%= attr.name.humanize %></div>
+<% end -%>
+        <div class="font-mono text-xs text-primary/70 uppercase tracking-wider text-right">Actions</div>
+      </div>
+      <div id="<%= plural_name %>">
+        <%%= render @<%= plural_name %> %>
+      </div>
+    </div>
+  <%% else %>
+    <div class="card card-border glass-panel text-center py-12">
+      <p class="opacity-60 font-mono text-sm">No <%= plural_name.tr("_", " ") %> yet.</p>
+      <%%= link_to "Create your first", new_admin_<%= singular_name %>_path, class: "btn btn-primary btn-soft btn-sm mt-4 kine-btn" %>
+    </div>
+  <%% end %>
+</div>

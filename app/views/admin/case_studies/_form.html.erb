@@ -1,0 +1,66 @@
+<%= form_with model: [:admin, case_study], class: "space-y-6 max-w-3xl", data: { controller: "auto-slug" } do |form| %>
+  <% if case_study.errors.any? %>
+    <div class="alert alert-error">
+      <div>
+        <p class="font-bold"><%= pluralize(case_study.errors.count, "error") %> prevented saving:</p>
+        <ul class="list-disc list-inside text-sm mt-1">
+          <% case_study.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Details</legend>
+
+    <div class="form-control w-full">
+      <%= form.label :title, class: "label" %>
+      <%= form.text_field :title, class: "input input-bordered w-full", placeholder: "Case study title", data: { auto_slug_target: "title", action: "input->auto-slug#generateSlug" } %>
+    </div>
+
+    <div class="form-control w-full mt-4">
+      <%= form.label :slug, class: "label" %>
+      <%= form.text_field :slug, class: "input input-bordered w-full font-mono text-sm", placeholder: "auto-generated-from-title", data: { auto_slug_target: "slug", action: "input->auto-slug#lockSlug" } %>
+      <div class="label"><span class="label-text-alt opacity-50">Leave blank to auto-generate from title</span></div>
+    </div>
+
+    <div class="form-control w-full mt-4">
+      <%= form.label :description, class: "label" %>
+      <%= form.text_area :description, class: "textarea textarea-bordered w-full", rows: 3, placeholder: "Short summary for cards" %>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-4">
+      <div class="form-control w-full">
+        <%= form.label :tags, class: "label" %>
+        <%= form.text_field :tags, class: "input input-bordered w-full", placeholder: "Fintech, Rails, Payments" %>
+        <div class="label"><span class="label-text-alt opacity-50">Comma-separated</span></div>
+      </div>
+
+      <div class="form-control w-full">
+        <%= form.label :position, class: "label" %>
+        <%= form.number_field :position, class: "input input-bordered w-full", placeholder: "0" %>
+      </div>
+    </div>
+
+    <div class="form-control mt-4">
+      <label class="label cursor-pointer justify-start gap-3">
+        <%= form.check_box :published, class: "toggle toggle-primary" %>
+        <span class="label-text">Published</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Body</legend>
+    <div class="form-control w-full">
+      <%= form.rich_text_area :body, class: "min-h-[300px]" %>
+    </div>
+  </fieldset>
+
+  <div class="flex gap-3">
+    <%= form.submit class: "btn btn-primary btn-soft kine-btn" %>
+    <%= link_to "Cancel", admin_case_studies_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

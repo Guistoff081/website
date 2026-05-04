@@ -1,0 +1,55 @@
+<%= form_with model: [:admin, post], class: "space-y-6 max-w-3xl", data: { controller: "auto-slug" } do |form| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-error">
+      <div>
+        <p class="font-bold"><%= pluralize(post.errors.count, "error") %> prevented saving:</p>
+        <ul class="list-disc list-inside text-sm mt-1">
+          <% post.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Details</legend>
+
+    <div class="form-control w-full">
+      <%= form.label :title, class: "label" %>
+      <%= form.text_field :title, class: "input input-bordered w-full", placeholder: "Post title", data: { auto_slug_target: "title", action: "input->auto-slug#generateSlug" } %>
+    </div>
+
+    <div class="form-control w-full mt-4">
+      <%= form.label :slug, class: "label" %>
+      <%= form.text_field :slug, class: "input input-bordered w-full font-mono text-sm", placeholder: "auto-generated-from-title", data: { auto_slug_target: "slug", action: "input->auto-slug#lockSlug" } %>
+      <div class="label"><span class="label-text-alt opacity-50">Leave blank to auto-generate from title</span></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4 mt-4">
+      <div class="form-control w-full">
+        <%= form.label :tags, class: "label" %>
+        <%= form.text_field :tags, class: "input input-bordered w-full", placeholder: "Rails, Ruby, Tech" %>
+        <div class="label"><span class="label-text-alt opacity-50">Comma-separated</span></div>
+      </div>
+
+      <div class="form-control w-full">
+        <%= form.label :published_at, "Published at", class: "label" %>
+        <%= form.datetime_local_field :published_at, class: "input input-bordered w-full" %>
+        <div class="label"><span class="label-text-alt opacity-50">Leave blank for draft</span></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="fieldset glass-panel p-6 rounded-xl">
+    <legend class="fieldset-legend font-mono text-primary text-xs uppercase tracking-wider px-2">Body</legend>
+    <div class="form-control w-full">
+      <%= form.rich_text_area :body, class: "min-h-[300px]" %>
+    </div>
+  </fieldset>
+
+  <div class="flex gap-3">
+    <%= form.submit class: "btn btn-primary btn-soft kine-btn" %>
+    <%= link_to "Cancel", admin_posts_path, class: "btn btn-ghost" %>
+  </div>
+<% end %>

@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@source not "./daisyui{,*}.mjs";
+
+@plugin "./daisyui.mjs";
+
+@plugin "./daisyui-theme.mjs" {
+  name: "guistoff";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: #05070b;
+  --color-base-200: #0b1020;
+  --color-base-300: #111a2e;
+  --color-base-content: #eaf6ff;
+
+  --color-primary: #00e5ff;
+  --color-primary-content: #041117;
+
+  --color-secondary: #7cff6b;
+  --color-secondary-content: #071305;
+
+  --color-accent: #ff5e2b;
+  --color-accent-content: #1a0702;
+
+  --color-neutral: #0e1624;
+  --color-neutral-content: #9bb3c9;
+
+  --color-info: #44b6ff;
+  --color-info-content: #051020;
+
+  --color-success: #66ffac;
+  --color-success-content: #03130d;
+
+  --color-warning: #ffb85a;
+  --color-warning-content: #1d1202;
+
+  --color-error: #ff6b78;
+  --color-error-content: #1f060a;
+
+  --radius-selector: 0.9rem;
+  --radius-field: 0.8rem;
+  --radius-box: 1.1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "./daisyui-theme.mjs" {
+  name: "guistoff-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #05070b;
+  --color-base-200: #0b1020;
+  --color-base-300: #111a2e;
+  --color-base-content: #eaf6ff;
+
+  --color-primary: #00e5ff;
+  --color-primary-content: #041117;
+
+  --color-secondary: #7cff6b;
+  --color-secondary-content: #071305;
+
+  --color-accent: #ff5e2b;
+  --color-accent-content: #1a0702;
+
+  --color-neutral: #0e1624;
+  --color-neutral-content: #9bb3c9;
+
+  --color-info: #44b6ff;
+  --color-info-content: #051020;
+
+  --color-success: #66ffac;
+  --color-success-content: #03130d;
+
+  --color-warning: #ffb85a;
+  --color-warning-content: #1d1202;
+
+  --color-error: #ff6b78;
+  --color-error-content: #1f060a;
+
+  --radius-selector: 0.9rem;
+  --radius-field: 0.8rem;
+  --radius-box: 1.1rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-base-content);
+  background:
+    radial-gradient(circle at 14% 12%, rgb(0 229 255 / 16%), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgb(124 255 107 / 12%), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgb(255 94 43 / 10%), transparent 45%),
+    linear-gradient(160deg, #04060a 0%, #070b16 45%, #0b1124 100%);
+  font-family: "Manrope", "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+}
+
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  opacity: 0.28;
+}
+
+main::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 30%, rgb(0 229 255 / 16%), transparent 28%),
+    radial-gradient(circle at 70% 70%, rgb(124 255 107 / 14%), transparent 32%);
+  filter: blur(64px);
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+
+.abyss-shell {
+  position: relative;
+  overflow: clip;
+}
+
+.abyss-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(255 255 255 / 5%), transparent 15%, transparent 85%, rgb(255 255 255 / 5%));
+  opacity: 0.3;
+}
+
+.nav-abyss {
+  background: rgb(5 7 11 / 78%);
+  border-color: rgb(155 179 201 / 16%);
+  backdrop-filter: blur(14px);
+}
+
+.brand-wave {
+  font-family: "Space Grotesk", "Sora", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand-wave .cut {
+  color: var(--color-primary);
+}
+
+.brand-wave .id {
+  color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+}
+
+.abyss-link {
+  color: rgb(234 246 255 / 84%);
+  transition: color 180ms ease;
+}
+
+.abyss-link:hover {
+  color: var(--color-primary);
+}
+
+.hero-abyss {
+  position: relative;
+  padding-top: 5.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.hero-abyss::before {
+  content: ">>>>>>> reef.signal::alive <<<<<<<";
+  position: absolute;
+  top: 2.2rem;
+  right: clamp(1rem, 4vw, 4rem);
+  color: color-mix(in oklab, var(--color-secondary) 50%, transparent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  animation: ascii-fade 6s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .hero-abyss::before {
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.54rem;
+  }
+}
+
+.eyebrow-ascii {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(155 179 201 / 78%);
+}
+
+.eyebrow-ascii::before {
+  content: "\\\\~";
+  color: var(--color-primary);
+}
+
+.hero-title {
+  font-family: "Space Grotesk", "Sora", sans-serif;
+  font-size: clamp(2.1rem, 6vw, 4.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-title .pulse {
+  color: var(--color-primary);
+  text-shadow: 0 0 24px rgb(0 229 255 / 38%);
+}
+
+.hero-sub {
+  margin-top: 1.35rem;
+  color: rgb(234 246 255 / 80%);
+  max-width: 42ch;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal-up 620ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.d1 { animation-delay: 80ms; }
+.d2 { animation-delay: 170ms; }
+.d3 { animation-delay: 260ms; }
+.d4 { animation-delay: 350ms; }
+
+.badge.tropic-chip {
+  border: 1px solid color-mix(in oklab, var(--color-primary) 28%, transparent);
+  background: linear-gradient(130deg, rgb(0 229 255 / 12%), rgb(124 255 107 / 8%));
+  color: color-mix(in oklab, var(--color-base-content) 85%, transparent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgb(12 19 34 / 92%), rgb(8 12 21 / 94%));
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 42%);
+}
+
+.signal-panel {
+  position: relative;
+}
+
+.signal-panel::before {
+  content: "[oceanpunk::selected-work]";
+  display: block;
+  margin-bottom: 0.8rem;
+  color: color-mix(in oklab, var(--color-secondary) 70%, transparent);
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.case-card {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 16%, transparent);
+  background: linear-gradient(135deg, rgb(17 26 46 / 90%), rgb(10 15 27 / 88%));
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.case-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+  box-shadow: 0 14px 28px rgb(0 0 0 / 36%), 0 0 22px rgb(0 229 255 / 20%);
+}
+
+.case-card::after {
+  content: "::";
+  position: absolute;
+  right: 1rem;
+  bottom: 0.8rem;
+  color: color-mix(in oklab, var(--color-secondary) 58%, transparent);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.signal-line {
+  position: relative;
+  color: rgb(155 179 201 / 75%);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.signal-line::before {
+  content: ">";
+  color: var(--color-accent);
+  margin-right: 0.4rem;
+}
+
+.process-wrap {
+  padding-top: 3.2rem;
+  padding-bottom: 3.8rem;
+}
+
+.process-card {
+  background: linear-gradient(180deg, rgb(12 19 34 / 92%), rgb(10 15 28 / 92%));
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.process-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--color-secondary) 40%, transparent);
+}
+
+.process-title {
+  font-family: "Space Grotesk", "Sora", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.footer-abyss {
+  background: linear-gradient(180deg, rgb(4 6 10 / 80%), rgb(4 6 10 / 100%));
+  border-color: rgb(155 179 201 / 18%);
+}
+
+.footer-grid {
+  position: relative;
+}
+
+.footer-grid::before {
+  content: "<< tide.closed but signal.open >>";
+  display: block;
+  margin-bottom: 0.85rem;
+  color: color-mix(in oklab, var(--color-primary) 65%, transparent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kine-btn {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.kine-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgb(0 0 0 / 28%), 0 0 18px rgb(0 229 255 / 24%);
+}
+
+@keyframes reveal-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orb-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.8%, -2.4%, 0) scale(1.06);
+  }
+}
+
+@keyframes ascii-fade {
+  0%,
+  100% {
+    opacity: 0.24;
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
