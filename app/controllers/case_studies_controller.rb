@@ -4,4 +4,8 @@ class CaseStudiesController < ApplicationController
   def index
     @case_studies = CaseStudy.published.ordered
   end
+
+  def show
+    @case_study = CaseStudy.published.with_rich_text_body.find_by!(slug: params[:slug])
+  end
 end

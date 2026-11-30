@@ -1,12 +1,31 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="guistoff">
+<html lang="<%= I18n.locale %>" data-theme="guistoff">
   <head>
-    <title><%= content_for(:title) || "Guistoff081 — Senior Fullstack Engineer" %></title>
+    <meta charset="utf-8">
+    <% title = content_for(:title) || "Elisson Guímel | Senior Software Engineer" %>
+    <% description = content_for(:description) || "Engineering portfolio and writing by Elisson Guímel." %>
+    <title><%= title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Guistoff081 — Dev Portfolio">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="description" content="<%= content_for(:description) || "Senior Fullstack Engineer building SaaS, fintech and AI-ready platforms with Ruby on Rails, React, TypeScript, Node.js and AWS." %>">
+    <meta name="description" content="<%= description %>">
+    <% if (canonical = content_for(:canonical)).present? %>
+      <link rel="canonical" href="<%= canonical %>">
+      <% if (languages = portfolio_language_paths) %>
+        <% languages.each do |language, path| %>
+          <link rel="alternate" hreflang="<%= language %>" href="<%= portfolio_url(path) %>">
+        <% end %>
+        <link rel="alternate" hreflang="x-default" href="<%= portfolio_url(languages.fetch(:en)) %>">
+      <% end %>
+      <meta property="og:url" content="<%= canonical %>">
+      <meta property="og:type" content="<%= content_for(:social_type) %>">
+      <meta property="og:title" content="<%= title %>">
+      <meta property="og:description" content="<%= description %>">
+      <meta property="og:site_name" content="Elisson Guímel">
+      <meta name="twitter:card" content="summary">
+      <meta name="twitter:title" content="<%= title %>">
+      <meta name="twitter:description" content="<%= description %>">
+    <% else %>
+      <meta name="robots" content="noindex">
+    <% end %>
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -14,8 +33,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Manrope:wght@400;500;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
@@ -25,9 +43,10 @@
   </head>
 
   <body class="antialiased">
+    <a href="#main-content" class="btn btn-primary sr-only focus:not-sr-only print:hidden"><%= t("portfolio.nav.skip") %></a>
     <%= render "shared/navbar" %>
 
-    <main class="abyss-shell">
+    <main id="main-content" class="abyss-shell" tabindex="-1">
       <%= yield %>
     </main>
 

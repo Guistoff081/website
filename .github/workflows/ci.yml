@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   scan_ruby:
@@ -90,6 +90,12 @@ jobs:
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails db:test:prepare test
 
+      - name: Precompile production assets
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: 1
+        run: bin/rails assets:precompile zeitwerk:check
+
   system-test:
     runs-on: ubuntu-latest
 
@@ -122,3 +128,78 @@ jobs:
           name: screenshots
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build production image
+        run: docker build --tag portfolio-ci .
+
+      - name: Boot and verify production image
+        run: |
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-ci --publish 127.0.0.1:3080:80 \
+            --mount type=volume,source=portfolio-ci-storage,target=/rails/storage \
+            --env PORTFOLIO_CANONICAL_HOST=portfolio.atlantissoftwaresolutions.com.br \
+            --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh http://127.0.0.1:3080 portfolio.atlantissoftwaresolutions.com.br
+          test "$(docker exec portfolio-ci id -u)" != "0"
+
+      - name: Verify the same image on a staging hostname
+        run: |
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-staging-ci --publish 127.0.0.1:3081:80 \
+            --env PORTFOLIO_HOST=portfolio-staging.example.test \
+            --env PORTFOLIO_CANONICAL_HOST=portfolio.atlantissoftwaresolutions.com.br \
+            --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh http://127.0.0.1:3081 portfolio-staging.example.test portfolio.atlantissoftwaresolutions.com.br
+
+      - name: Verify the production job worker
+        run: |
+          docker exec -i portfolio-ci bin/rails runner - <<'RUBY'
+          require "timeout"
+
+          blob = ActiveStorage::Blob.create_and_upload!(
+            io: StringIO.new("portfolio production queue smoke"),
+            filename: "queue-smoke.txt",
+            content_type: "text/plain"
+          )
+          ActiveStorage::AnalyzeJob.perform_later(blob)
+          Timeout.timeout(25) { sleep(0.25) until blob.reload.analyzed? }
+          puts "PASS Active Storage job processed by Solid Queue"
+          RUBY
+
+      - name: Rehearse restoring the portfolio storage volume
+        run: |
+          archive="$RUNNER_TEMP/portfolio-storage.tar.gz"
+          docker stop --time 30 portfolio-ci
+          docker run --rm --network none --user 1000:1000 --entrypoint tar \
+            --mount type=volume,source=portfolio-ci-storage,target=/data,readonly \
+            portfolio-ci -C /data -czf - . > "$archive"
+
+          docker volume create portfolio-ci-restored
+          docker run --rm --interactive --network none --user 0:0 --entrypoint sh \
+            --mount type=volume,source=portfolio-ci-restored,target=/data \
+            portfolio-ci -ec 'test -z "$(ls -A /data)"; tar --no-same-owner -xzf - -C /data; chown -R 1000:1000 /data' \
+            < "$archive"
+
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-restored-ci --publish 127.0.0.1:3080:80 \
+            --mount type=volume,source=portfolio-ci-restored,target=/rails/storage \
+            --env PORTFOLIO_CANONICAL_HOST=portfolio.atlantissoftwaresolutions.com.br \
+            --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh http://127.0.0.1:3080 portfolio.atlantissoftwaresolutions.com.br
+          docker exec -i portfolio-restored-ci bin/rails runner - <<'RUBY'
+          blob = ActiveStorage::Blob.find_by!(filename: "queue-smoke.txt")
+          abort "Restore incomplete" unless blob.analyzed? && blob.download == "portfolio production queue smoke"
+          puts "PASS restored SQLite record and matching upload"
+          RUBY
+
+      - name: Capture container logs on failure
+        if: failure()
+        run: |
+          docker logs portfolio-ci || true
+          docker logs portfolio-staging-ci || true
+          docker logs portfolio-restored-ci || true

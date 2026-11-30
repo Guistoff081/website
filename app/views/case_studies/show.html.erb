@@ -1,0 +1,19 @@
+<% description = @case_study.description.presence || "A selected engineering case study by Elisson Guímel." %>
+<% page_metadata(@case_study.title, description, type: "article") %>
+
+<article class="hero-abyss">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <%= link_to "All case studies", cases_path, class: "link link-primary" %>
+    <header class="mt-6">
+      <%= render "shared/section_header", title: @case_study.title, subtitle: @case_study.description %>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        <% @case_study.tag_list.each do |tag| %>
+          <li class="badge badge-soft badge-secondary"><%= tag %></li>
+        <% end %>
+      </ul>
+    </header>
+    <% if @case_study.body.present? %>
+      <div class="reading-content mt-8"><%= @case_study.body %></div>
+    <% end %>
+  </div>
+</article>

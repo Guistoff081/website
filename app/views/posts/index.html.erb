@@ -1,0 +1,37 @@
+<% page_metadata("Writing", "Articles by Elisson Guímel on production engineering, software modernization and applied AI.", path: posts_path(tag: @tag, page: (@page if @page > 1))) %>
+
+<section class="hero-abyss">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: "Writing", subtitle: "Notes on operating, modernizing, and building production software." %>
+
+    <% if @tags.any? %>
+      <nav class="mt-6 flex flex-wrap items-center gap-2" aria-label="Filter articles by topic">
+        <%= link_to "All topics", posts_path, class: "btn btn-sm #{@tag ? 'btn-ghost' : 'btn-primary'}", aria: { current: ("true" unless @tag) } %>
+        <% @tags.each do |tag| %>
+          <% selected = @tag&.casecmp?(tag) %>
+          <%= link_to tag, posts_path(tag: tag), class: "btn btn-sm #{selected ? 'btn-primary' : 'btn-ghost'}", aria: { current: ("true" if selected) } %>
+        <% end %>
+      </nav>
+    <% end %>
+
+    <% if @posts.any? %>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <%= render partial: "post_card", collection: @posts, as: :post %>
+      </div>
+    <% else %>
+      <p class="mt-8"><%= @tag ? "There are no published articles for this topic." : "Articles will appear here as they’re published." %></p>
+    <% end %>
+
+    <% if @page_count > 1 %>
+      <nav aria-label="Article pages" class="mt-8 flex flex-wrap items-center gap-3">
+        <% if @page > 1 %>
+          <%= link_to "Previous page", posts_path(tag: @tag, page: (@page - 1 if @page > 2)), class: "btn btn-outline" %>
+        <% end %>
+        <span>Page <%= @page %> of <%= @page_count %></span>
+        <% if @page < @page_count %>
+          <%= link_to "Next page", posts_path(tag: @tag, page: @page + 1), class: "btn btn-outline" %>
+        <% end %>
+      </nav>
+    <% end %>
+  </div>
+</section>

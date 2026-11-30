@@ -1,28 +1,29 @@
+<% page_metadata(t("portfolio.nav.contact"), t("portfolio.contact.meta")) %>
+
 <section class="hero-abyss">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <%= render "shared/section_header", title: "Let’s build something production-grade", subtitle: "Me chama para discutir produto, arquitetura e entregas com impacto real.", signal: "contact / open" %>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: t("portfolio.nav.contact"), subtitle: t("portfolio.contact.intro"), signal: "Elisson Guímel" %>
 
-    <div class="mt-10 grid lg:grid-cols-3 gap-4">
-      <div class="card card-border glass-panel lg:col-span-2">
+    <div class="mt-10 grid gap-4 lg:grid-cols-2">
+      <section class="card card-border glass-panel">
         <div class="card-body">
-          <h2 class="card-title text-secondary">Contato direto</h2>
-          <p class="opacity-75">Resposta rapida para projetos remotos, consultoria de arquitetura e colaboracoes de longo prazo.</p>
-
-          <div class="mt-4 flex flex-wrap gap-3">
-            <a class="btn btn-primary btn-soft kine-btn" href="mailto:elissong.silva2505@gmail.com">Email</a>
-            <a class="btn btn-outline btn-secondary" target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/elisson-g/">LinkedIn</a>
-            <a class="btn btn-ghost" target="_blank" rel="noreferrer" href="https://github.com/Guistoff081">GitHub</a>
+          <h2 class="card-title text-secondary"><%= t("portfolio.contact.direct") %></h2>
+          <div class="flex flex-wrap gap-3">
+            <%= mail_to "elissong.silva2505@gmail.com", "Email", class: "btn btn-primary btn-soft" %>
+            <%= link_to "LinkedIn", "https://www.linkedin.com/in/elisson-g/", class: "btn btn-outline btn-secondary" %>
+            <%= link_to "GitHub", "https://github.com/Guistoff081", class: "btn btn-ghost" %>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card card-border process-card">
+      <section class="card card-border process-card">
         <div class="card-body">
-          <h3 class="card-title process-title">Focus</h3>
-          <p class="signal-line">SaaS / Fintech / B2B</p>
-          <p class="text-sm opacity-80">Arquiteturas robustas, fluxos de pagamento, portais modernos e bases AI-ready.</p>
+          <h2 class="card-title text-secondary"><%= t("portfolio.contact.consulting") %></h2>
+          <p><%= t("portfolio.contact.consulting_body") %></p>
+          <%= link_to t("portfolio.contact.visit"), atlantis_url, class: "link link-primary mt-2" %>
+          <%= mail_to "contato.atlantissoftware@gmail.com", t("portfolio.contact.email_atlantis"), class: "link link-primary" %>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </section>

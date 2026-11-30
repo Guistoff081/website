@@ -191,19 +191,6 @@ main::after {
   padding-bottom: 4.5rem;
 }
 
-.hero-abyss::before {
-  content: ">>>>>>> reef.signal::alive <<<<<<<";
-  position: absolute;
-  top: 2.2rem;
-  right: clamp(1rem, 4vw, 4rem);
-  color: color-mix(in oklab, var(--color-secondary) 50%, transparent);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  white-space: nowrap;
-  animation: ascii-fade 6s ease-in-out infinite;
-}
-
 @media (max-width: 768px) {
   .hero-abyss::before {
     top: 1rem;
@@ -222,11 +209,6 @@ main::after {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgb(155 179 201 / 78%);
-}
-
-.eyebrow-ascii::before {
-  content: "\\\\~";
-  color: var(--color-primary);
 }
 
 .hero-title {
@@ -278,17 +260,6 @@ main::after {
   position: relative;
 }
 
-.signal-panel::before {
-  content: "[oceanpunk::selected-work]";
-  display: block;
-  margin-bottom: 0.8rem;
-  color: color-mix(in oklab, var(--color-secondary) 70%, transparent);
-  font-size: 0.67rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-family: "JetBrains Mono", monospace;
-}
-
 .case-card {
   position: relative;
   border: 1px solid color-mix(in oklab, var(--color-primary) 16%, transparent);
@@ -302,15 +273,6 @@ main::after {
   box-shadow: 0 14px 28px rgb(0 0 0 / 36%), 0 0 22px rgb(0 229 255 / 20%);
 }
 
-.case-card::after {
-  content: "::";
-  position: absolute;
-  right: 1rem;
-  bottom: 0.8rem;
-  color: color-mix(in oklab, var(--color-secondary) 58%, transparent);
-  font-family: "JetBrains Mono", monospace;
-}
-
 .signal-line {
   position: relative;
   color: rgb(155 179 201 / 75%);
@@ -318,12 +280,6 @@ main::after {
   font-size: 0.67rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.signal-line::before {
-  content: ">";
-  color: var(--color-accent);
-  margin-right: 0.4rem;
 }
 
 .process-wrap {
@@ -356,17 +312,6 @@ main::after {
   position: relative;
 }
 
-.footer-grid::before {
-  content: "<< tide.closed but signal.open >>";
-  display: block;
-  margin-bottom: 0.85rem;
-  color: color-mix(in oklab, var(--color-primary) 65%, transparent);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .kine-btn {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
@@ -393,17 +338,6 @@ main::after {
   }
 }
 
-@keyframes ascii-fade {
-  0%,
-  100% {
-    opacity: 0.24;
-  }
-
-  50% {
-    opacity: 0.72;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -412,5 +346,77 @@ main::after {
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+.reading-content {
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+
+.reading-content h2,
+.reading-content h3 {
+  margin-block: 1.75em 0.5em;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.reading-content p,
+.reading-content ul,
+.reading-content ol,
+.reading-content pre {
+  margin-block: 1em;
+}
+
+.reading-content ul,
+.reading-content ol {
+  padding-inline-start: 1.5em;
+}
+
+.reading-content ul { list-style: disc; }
+.reading-content ol { list-style: decimal; }
+
+.reading-content pre {
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-base-200);
+}
+
+.reading-content a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media print {
+  body:has(.resume-page),
+  .resume-page,
+  .resume-page .card {
+    color: black;
+    background: white;
+    box-shadow: none;
+  }
+
+  .resume-page {
+    padding: 0;
+  }
+
+  .resume-page::after,
+  .resume-page .eyebrow-ascii {
+    display: none;
+  }
+
+  .resume-page h1,
+  .resume-page h2,
+  .resume-page .hero-sub {
+    color: black;
+    text-shadow: none;
+  }
+
+  .resume-page .card {
+    break-inside: avoid;
   }
 }

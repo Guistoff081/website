@@ -1,4 +1,4 @@
-description: "Agents guide para portfolio pessoal + micro-blog com Rails 8.1.2, Ruby 4.0.1, TailwindCSS 4 + daisyUI 5"
+description: "Agents guide para portfolio pessoal + micro-blog com Rails 8.1.4.1, Ruby 4.0.10, TailwindCSS 4 + daisyUI 5"
 alwaysApply: true
 applyTo: "**"
 project: "guistoff-portfolio"
@@ -32,7 +32,7 @@ agents:
 - name: "portfolio-guide"
     description: |
       Agente inteligente projetado para:
-  - gerar código consistente com a stack Rails 8.1.2 + Ruby 4.0.1
+  - gerar código consistente com a stack Rails 8.1.4.1 + Ruby 4.0.10
   - utilizar TailwindCSS 4 e daisyUI 5 (sem build tools)
   - sugerir layouts, páginas, rotas, modelos (MVC) e testes
   - escrever copys e documentação técnica para blog e portfólio
@@ -48,8 +48,8 @@ agents:
   - experiência internacional e profissional
 
     rails:
-      version: "8.1.2"
-      ruby: "4.0.1"
+      version: "8.1.4.1"
+      ruby: "4.0.10"
       preferredTesting: "Minitest"
       frontEnd:
         - turbo: true

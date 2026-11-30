@@ -1,38 +1,29 @@
-<section class="hero-abyss">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <%= render "shared/section_header", title: "Engineer with product instinct and deep-water delivery", subtitle: "Transformo contexto de negocio em sistemas estaveis, performance previsivel e produto em producao.", signal: "about / profile" %>
+<% page_metadata("About", t("portfolio.about.meta")) %>
 
-    <div class="mt-10 grid lg:grid-cols-3 gap-4">
-      <div class="card card-border process-card lg:col-span-2">
+<section class="hero-abyss">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: t("portfolio.about.title"), subtitle: t("portfolio.about.intro"), signal: "About" %>
+
+    <div class="mt-10 grid gap-4 lg:grid-cols-3">
+      <article class="card card-border process-card lg:col-span-2">
         <div class="card-body">
-          <h2 class="card-title process-title text-secondary">How I operate</h2>
-          <p class="opacity-80">Trabalho com clareza de trade-offs e foco no que destrava negocio: modelagem de dominio limpa, pipelines confiaveis e entregas iterativas.</p>
-          <ul class="menu bg-base-300/20 rounded-box mt-3">
-            <li><a class="pointer-events-none">Discovery com metricas e riscos explicitos</a></li>
-            <li><a class="pointer-events-none">Arquitetura orientada a boundaries e ownership</a></li>
-            <li><a class="pointer-events-none">Entrega com testes e observabilidade desde o inicio</a></li>
+          <h2 class="card-title process-title text-secondary"><%= t("portfolio.about.how") %></h2>
+          <p><%= t("portfolio.about.experience") %></p>
+          <p><%= t("portfolio.about.approach") %></p>
+          <p><%= t("portfolio.about.agents") %></p>
+        </div>
+      </article>
+
+      <section class="card card-border glass-panel">
+        <div class="card-body">
+          <h2 class="card-title text-primary"><%= t("portfolio.about.tools") %></h2>
+          <ul class="flex flex-wrap gap-2">
+            <% ["Ruby on Rails", "TypeScript", "React", "PostgreSQL", "AWS", "Docker"].each do |tool| %>
+              <li class="badge badge-soft badge-primary tropic-chip"><%= tool %></li>
+            <% end %>
           </ul>
         </div>
-      </div>
-
-      <div class="card card-border glass-panel">
-        <div class="card-body">
-          <h3 class="card-title text-primary">Core Stack</h3>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <span class="badge badge-soft badge-primary tropic-chip">Rails</span>
-            <span class="badge badge-soft badge-primary tropic-chip">React</span>
-            <span class="badge badge-soft badge-primary tropic-chip">TypeScript</span>
-            <span class="badge badge-soft badge-primary tropic-chip">PostgreSQL</span>
-            <span class="badge badge-soft badge-primary tropic-chip">AWS</span>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
-  </div>
-</section>
-
-<section class="pb-16">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <%= render "shared/cta", title: "Need someone to architect and ship without drama?", body: "Se voce precisa de ownership tecnico com ritmo de produto, vamos conversar sobre seu contexto.", primary_label: "Falar comigo", primary_path: contact_path, secondary_label: "LinkedIn", secondary_href: "https://www.linkedin.com/in/elisson-g/" %>
   </div>
 </section>

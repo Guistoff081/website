@@ -5,8 +5,8 @@ class Post < ApplicationRecord
   validates :slug, presence: true, uniqueness: true
 
   scope :published, -> { where.not(published_at: nil).where(published_at: ..Time.current) }
-  scope :drafts, -> { where(published_at: nil) }
-  scope :recent, -> { order(published_at: :desc) }
+  scope :drafts, -> { where(published_at: nil).or(where("published_at > ?", Time.current)) }
+  scope :recent, -> { order(published_at: :desc, id: :desc) }
 
   before_validation :generate_slug, if: -> { slug.blank? && title.present? }
 
@@ -16,6 +16,10 @@ class Post < ApplicationRecord
 
   def draft?
     !published?
+  end
+
+  def tag_list
+    tags.to_s.split(",").map(&:strip).reject(&:empty?)
   end
 
   private
