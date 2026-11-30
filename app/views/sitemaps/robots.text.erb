@@ -1,0 +1,10 @@
+User-agent: *
+<% if Rails.env.production? && request.host != Rails.configuration.x.portfolio.canonical_host %>
+Disallow: /
+<% else %>
+Disallow: /admin/
+Disallow: /session
+Disallow: /passwords/
+
+Sitemap: <%= portfolio_url(sitemap_path) %>
+<% end %>

@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   scan_ruby:
@@ -90,6 +90,12 @@ jobs:
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails db:test:prepare test
 
+      - name: Precompile production assets
+        env:
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: 1
+        run: bin/rails assets:precompile zeitwerk:check
+
   system-test:
     runs-on: ubuntu-latest
 
@@ -122,3 +128,22 @@ jobs:
           name: screenshots
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build production image
+        run: docker build --tag portfolio-ci .
+
+      - name: Boot and verify production image
+        run: |
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-ci --publish 127.0.0.1:3080:80 --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh
+          test "$(docker exec portfolio-ci id -u)" != "0"
+
+      - name: Capture container logs on failure
+        if: failure()
+        run: docker logs portfolio-ci || true

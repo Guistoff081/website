@@ -1,0 +1,16 @@
+<% heading = local_assigns.fetch(:heading, :h2) %>
+<article lang="en" class="card card-border case-card">
+  <div class="card-body">
+    <p class="text-sm opacity-75"><%= time_tag post.published_at.to_date, post.published_at.strftime("%b %d, %Y") %></p>
+    <%= content_tag(heading, class: "card-title") do %>
+      <%= link_to post.title, post_path(post.slug), class: "link link-primary link-hover" %>
+    <% end %>
+    <% if post.tag_list.any? %>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        <% post.tag_list.each do |tag| %>
+          <li><%= link_to tag, posts_path(tag: tag), class: "badge badge-soft badge-secondary" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+</article>

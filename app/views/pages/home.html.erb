@@ -1,142 +1,45 @@
+<% page_metadata(t("portfolio.home.title"), t("portfolio.home.meta")) %>
+
 <section class="hero-abyss">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <div class="eyebrow-ascii reveal-up d1">Abyssal Cyberpunk Tropical</div>
-
-        <div class="flex flex-wrap gap-2 mb-5 reveal-up d2">
-          <span class="badge badge-soft badge-primary tropic-chip">Ruby on Rails</span>
-          <span class="badge badge-soft badge-primary tropic-chip">React</span>
-          <span class="badge badge-soft badge-primary tropic-chip">TypeScript</span>
-          <span class="badge badge-soft badge-primary tropic-chip">Payments</span>
-          <span class="badge badge-soft badge-primary tropic-chip">AWS</span>
-        </div>
-
-        <h1 class="hero-title reveal-up d3">
-          Building deep-water grade
-          <span class="pulse">SaaS</span>,
-          <span class="pulse">Fintech</span>
-          and AI-ready platforms
-        </h1>
-
-        <p class="hero-sub reveal-up d4">
-          Eu projeto arquiteturas escaláveis e entrego produtos web em produção
-          com Ruby on Rails, React, TypeScript e Node.js, com foco em
-          performance, confiabilidade e impacto de negócio.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row gap-3 reveal-up d4">
-          <%= link_to "Ver Case Studies", cases_path, class: "btn btn-primary btn-soft btn-wide kine-btn" %>
-          <%= link_to "Baixar CV", resume_path, class: "btn btn-outline btn-secondary btn-wide" %>
-        </div>
-
-        <div class="mt-8 stats stats-vertical sm:stats-horizontal glass-panel shadow reveal-up d4">
-          <div class="stat">
-            <div class="stat-title text-base-content/60">Foco</div>
-            <div class="stat-value text-secondary text-2xl">SaaS</div>
-            <div class="stat-desc opacity-70">Produtos escaláveis</div>
-          </div>
-          <div class="stat">
-            <div class="stat-title text-base-content/60">Domínio</div>
-            <div class="stat-value text-secondary text-2xl">Payments</div>
-            <div class="stat-desc opacity-70">Checkout & billing</div>
-          </div>
-          <div class="stat">
-            <div class="stat-title text-base-content/60">Mindset</div>
-            <div class="stat-value text-secondary text-2xl">Product</div>
-            <div class="stat-desc opacity-70">Business-driven</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card card-border glass-panel signal-panel reveal-up d3">
-        <div class="card-body">
-          <h2 class="card-title text-primary">Selected work</h2>
-          <p class="opacity-75">
-            Projetos reais com impacto em fintech, plataformas B2B e setor
-            público.
-          </p>
-
-          <div class="divider my-2"></div>
-
-          <div class="space-y-3">
-            <% @case_studies.each do |cs| %>
-              <%= link_to cases_path(anchor: cs.slug), class: "card card-border case-card" do %>
-                <div class="card-body p-5">
-                  <div class="signal-line mb-1"><%= cs.tags.to_s.split(",").first(2).map(&:strip).map(&:downcase).join(" / ") %></div>
-                  <div class="flex items-start justify-between gap-3">
-                    <div>
-                      <div class="font-semibold"><%= cs.title %></div>
-                      <div class="text-sm opacity-70"><%= cs.description %></div>
-                    </div>
-                    <span class="badge badge-soft badge-accent"><%= cs.tags.to_s.split(",").first&.strip %></span>
-                  </div>
-                </div>
-              <% end %>
-            <% end %>
-          </div>
-
-          <div class="card-actions mt-5">
-            <%= link_to "Ver todos os cases", cases_path, class: "btn btn-primary btn-soft btn-sm kine-btn" %>
-            <%= link_to "Contato", contact_path, class: "btn btn-ghost btn-sm" %>
-          </div>
-        </div>
+  <div class="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <p class="eyebrow-ascii">Elisson Guímel da Silva</p>
+      <h1 class="hero-title mt-4"><%= t("portfolio.home.title") %></h1>
+      <p class="hero-sub mt-4"><%= t("portfolio.home.intro") %></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <%= link_to t("portfolio.home.work"), cases_path, hreflang: "en", class: "btn btn-primary btn-soft kine-btn" %>
+        <%= link_to t("portfolio.home.resume"), resume_path(locale: params[:locale]), class: "btn btn-outline btn-secondary" %>
       </div>
     </div>
+
+    <% if @case_studies.any? %>
+      <section class="card card-border glass-panel signal-panel" aria-labelledby="selected-work">
+        <div class="card-body">
+          <h2 id="selected-work" class="card-title text-primary"><%= t("portfolio.home.selected") %></h2>
+          <% @case_studies.each do |case_study| %>
+            <article class="card card-border case-card" lang="en">
+              <div class="card-body p-5">
+                <h3><%= link_to case_study.title, case_path(case_study.slug), class: "link link-hover font-semibold" %></h3>
+                <p class="text-sm opacity-80"><%= case_study.description %></p>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
   </div>
 </section>
 
-<section>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 process-wrap">
-    <h2 class="text-3xl process-title text-secondary">Como eu trabalho</h2>
-    <p class="mt-2 opacity-75 max-w-2xl">
-      Entrego com clareza, trade-offs bem definidos e foco em confiabilidade.
-    </p>
-
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="card card-border process-card">
-        <div class="card-body">
-          <h3 class="card-title text-base process-title">Discovery</h3>
-          <p class="text-sm opacity-75">Entendo objetivos, restrições e métricas do produto.</p>
-        </div>
-      </div>
-      <div class="card card-border process-card">
-        <div class="card-body">
-          <h3 class="card-title text-base process-title">Architecture</h3>
-          <p class="text-sm opacity-75">Modelagem do domínio, boundaries e trade-offs.</p>
-        </div>
-      </div>
-      <div class="card card-border process-card">
-        <div class="card-body">
-          <h3 class="card-title text-base process-title">Delivery</h3>
-          <p class="text-sm opacity-75">Qualidade, testes e releases previsíveis.</p>
-        </div>
-      </div>
-      <div class="card card-border process-card">
-        <div class="card-body">
-          <h3 class="card-title text-base process-title">Reliability</h3>
-          <p class="text-sm opacity-75">Observabilidade, segurança e performance.</p>
-        </div>
-      </div>
+<% if @posts.any? %>
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8" aria-labelledby="latest-writing">
+    <h2 id="latest-writing" class="text-3xl process-title text-secondary"><%= t("portfolio.home.latest") %></h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-3">
+      <%= render partial: "posts/post_card", collection: @posts, as: :post, locals: { heading: :h3 } %>
     </div>
-  </div>
-</section>
+    <%= link_to t("portfolio.home.all_posts"), posts_path, hreflang: "en", class: "link link-primary mt-4 inline-block" %>
+  </section>
+<% end %>
 
-<section class="pb-16">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="card card-border glass-panel">
-      <div class="card-body">
-        <div class="eyebrow-ascii mb-3">Status: open for remote</div>
-        <h2 class="card-title text-secondary text-2xl">Aberto a oportunidades remotas globais</h2>
-        <p class="opacity-80">
-          Se você precisa de alguém para construir ou evoluir um produto
-          SaaS/fintech com qualidade e ritmo, vamos conversar.
-        </p>
-        <div class="card-actions">
-          <%= link_to "Falar comigo", contact_path, class: "btn btn-primary btn-soft kine-btn" %>
-          <a class="btn btn-ghost" href="mailto:elissong.silva2505@gmail.com">Email direto</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
+  <%= render "shared/cta", title: t("portfolio.home.cta_title"), body: t("portfolio.home.cta_body"), primary_label: t("portfolio.home.cta_contact"), primary_path: contact_path(locale: params[:locale]), secondary_label: "LinkedIn", secondary_href: "https://www.linkedin.com/in/elisson-g/" %>
 </section>

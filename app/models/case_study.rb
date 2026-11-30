@@ -9,6 +9,10 @@ class CaseStudy < ApplicationRecord
 
   before_validation :generate_slug, if: -> { slug.blank? && title.present? }
 
+  def tag_list
+    tags.to_s.split(",").map(&:strip).reject(&:empty?)
+  end
+
   private
 
   def generate_slug

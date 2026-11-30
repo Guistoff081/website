@@ -8,7 +8,7 @@ Personal portfolio + micro-blog for a Senior Fullstack Engineer. Content-driven 
 
 ## Stack
 
-- **Rails 8.1.2**, **Ruby 4.0.1**
+- **Rails 8.1.4.1**, **Ruby 4.0.10**
 - **TailwindCSS 4** + **daisyUI 5** (no JS build tools, Propshaft asset pipeline)
 - **Hotwire**: Turbo + Stimulus via import maps
 - **Database**: SQLite3 (with Solid Cache, Solid Queue, Solid Cable for production)

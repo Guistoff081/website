@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   resource :session
-  resources :passwords, param: :token
+  if Rails.configuration.action_mailer.perform_deliveries != false
+    resources :passwords, param: :token, only: %i[new create edit update]
+  end
 
   namespace :admin do
     root "dashboard#index"
@@ -13,12 +15,15 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Defines the root path route ("/")
-  root "pages#home"
+  scope "(:locale)", locale: /pt-br/ do
+    get "/", to: "pages#home", as: :root
+    get "about", to: "pages#about"
+    get "resume", to: "pages#resume"
+    get "contact", to: "pages#contact"
+  end
 
-  get "about", to: "pages#about"
-  get "resume", to: "pages#resume"
-  get "contact", to: "pages#contact"
-
-  get "/cases", to: "case_studies#index", as: :cases
+  resources :cases, controller: "case_studies", param: :slug, only: %i[index show]
+  resources :posts, param: :slug, only: %i[index show]
+  get "robots.txt", to: "sitemaps#robots", defaults: { format: :text }, as: :robots
+  get "sitemap.xml", to: "sitemaps#show", defaults: { format: :xml }, as: :sitemap
 end

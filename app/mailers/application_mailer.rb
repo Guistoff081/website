@@ -1,4 +1,4 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "from@example.com"
+  default from: -> { Rails.configuration.action_mailer.default_options&.fetch(:from, nil) || "from@example.com" }
   layout "mailer"
 end

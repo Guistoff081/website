@@ -1,45 +1,30 @@
-<div class="navbar nav-abyss sticky top-0 z-50 border-b">
-  <div class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-    <div class="flex w-full items-center">
-      <div class="navbar-start">
-        <%= link_to root_path, class: "btn btn-ghost hover:bg-base-300/20" do %>
-          <span class="brand-wave">
-            <span class="cut">Guistoff</span><span class="id">081</span>
-          </span>
+<nav aria-label="<%= t("portfolio.nav.label") %>" class="navbar nav-abyss sticky top-0 z-50 border-b print:hidden">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <%= link_to root_path(locale: params[:locale]), class: "btn btn-ghost", aria: { label: t("portfolio.nav.home") } do %>
+      <span class="brand-wave"><span class="cut">Guistoff</span><span class="id">081</span></span>
+    <% end %>
+
+    <% links = [["work", cases_path], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
+    <ul class="menu menu-horizontal hidden gap-1 md:flex">
+      <% links.each do |label, path| %>
+        <li><%= link_to t("portfolio.nav.#{label}"), path, class: "abyss-link", aria: { current: ("page" if current_page?(path)) } %></li>
+      <% end %>
+    </ul>
+
+    <details class="dropdown dropdown-end md:hidden">
+      <summary class="btn btn-ghost"><%= t("portfolio.nav.menu") %></summary>
+      <ul class="menu dropdown-content mt-3 w-48 rounded-box border border-base-300 bg-base-200 p-2 shadow">
+        <% links.each do |label, path| %>
+          <li><%= link_to t("portfolio.nav.#{label}"), path, aria: { current: ("page" if current_page?(path)) } %></li>
         <% end %>
-      </div>
+      </ul>
+    </details>
 
-      <div class="navbar-center hidden md:flex">
-        <ul class="menu menu-horizontal px-1 gap-1">
-          <li><%= link_to "Cases", cases_path, class: "abyss-link" %></li>
-          <li><%= link_to "Sobre", about_path, class: "abyss-link" %></li>
-          <li><%= link_to "CV", resume_path, class: "abyss-link" %></li>
-          <li><%= link_to "Contato", contact_path, class: "abyss-link" %></li>
-        </ul>
-      </div>
-
-      <div class="navbar-end gap-2">
-        <a class="btn btn-primary btn-soft kine-btn hidden sm:inline-flex" href="<%= contact_path %>">
-          Vamos conversar
-        </a>
-
-        <div class="dropdown dropdown-end md:hidden">
-          <div tabindex="0" role="button" class="btn btn-ghost btn-circle hover:bg-base-300/25">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z"/>
-            </svg>
-          </div>
-          <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 p-2 shadow bg-base-200 rounded-box w-52 border border-base-300">
-            <li><%= link_to "Cases", cases_path %></li>
-            <li><%= link_to "Sobre", about_path %></li>
-            <li><%= link_to "CV", resume_path %></li>
-            <li><%= link_to "Contato", contact_path %></li>
-            <li class="mt-1">
-              <%= link_to "Vamos conversar", contact_path, class: "btn btn-primary btn-soft btn-sm w-full" %>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <% languages = portfolio_language_paths %>
+    <% if I18n.locale == :"pt-BR" %>
+      <%= link_to "English", languages.fetch(:en), class: "btn btn-ghost btn-sm", lang: "en", hreflang: "en" %>
+    <% else %>
+      <%= link_to "Português", languages&.fetch(:"pt-BR") || root_path(locale: "pt-br"), class: "btn btn-ghost btn-sm", lang: "pt-BR", hreflang: "pt-BR" %>
+    <% end %>
   </div>
-</div>
+</nav>

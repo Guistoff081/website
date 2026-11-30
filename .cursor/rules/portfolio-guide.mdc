@@ -1,5 +1,5 @@
 ---
-description: Agents guide para portfolio pessoal + micro-blog com Rails 8.1.2, Ruby 4.0.1, TailwindCSS 4 + daisyUI 5 (guistoff-portfolio)
+description: Agents guide para portfolio pessoal + micro-blog com Rails 8.1.4.1, Ruby 4.0.10, TailwindCSS 4 + daisyUI 5 (guistoff-portfolio)
 alwaysApply: true
 ---
 
@@ -9,7 +9,7 @@ Regras e comportamento esperado do agente ao gerar código, responder perguntas 
 
 ## Stack
 
-- **Rails** 8.1.2, **Ruby** 4.0.1
+- **Rails** 8.1.4.1, **Ruby** 4.0.10
 - **Testes**: Minitest (modelos, controllers, system tests)
 - **Front-end**: Turbo, Stimulus, Propshaft, Importmap
 - **CSS**: TailwindCSS 4 + daisyUI 5 (sem build tools)
