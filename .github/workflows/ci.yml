@@ -162,6 +162,34 @@ jobs:
           puts "PASS Active Storage job processed by Solid Queue"
           RUBY
 
+      - name: Rehearse restoring the portfolio storage volume
+        run: |
+          archive="$RUNNER_TEMP/portfolio-storage.tar.gz"
+          docker stop --time 30 portfolio-ci
+          docker run --rm --network none --user 1000:1000 --entrypoint tar \
+            --mount type=volume,source=portfolio-ci-storage,target=/data,readonly \
+            portfolio-ci -C /data -czf - . > "$archive"
+
+          docker volume create portfolio-ci-restored
+          docker run --rm --interactive --network none --user 0:0 --entrypoint sh \
+            --mount type=volume,source=portfolio-ci-restored,target=/data \
+            portfolio-ci -ec 'test -z "$(ls -A /data)"; tar --no-same-owner -xzf - -C /data; chown -R 1000:1000 /data' \
+            < "$archive"
+
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-restored-ci --publish 127.0.0.1:3080:80 \
+            --mount type=volume,source=portfolio-ci-restored,target=/rails/storage \
+            --env PORTFOLIO_CANONICAL_HOST=portfolio.atlantissoftwaresolutions.com.br \
+            --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh http://127.0.0.1:3080 portfolio.atlantissoftwaresolutions.com.br
+          docker exec -i portfolio-restored-ci bin/rails runner - <<'RUBY'
+          blob = ActiveStorage::Blob.find_by!(filename: "queue-smoke.txt")
+          abort "Restore incomplete" unless blob.analyzed? && blob.download == "portfolio production queue smoke"
+          puts "PASS restored SQLite record and matching upload"
+          RUBY
+
       - name: Capture container logs on failure
         if: failure()
-        run: docker logs portfolio-ci || true
+        run: |
+          docker logs portfolio-ci || true
+          docker logs portfolio-restored-ci || true
