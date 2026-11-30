@@ -6,6 +6,7 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
       get path
       assert_response :success
       assert_select "html[lang=en]"
+      assert_select "nav a[aria-label=?][href=?]", "Guistoff081, Elisson Guímel, home", root_path
       assert_select "h1", count: 1
       assert_select "link[rel=canonical][href=?]", "https://guistoff081.dev#{path}"
     end
@@ -50,6 +51,7 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     get "/pt-br"
     assert_response :success
     assert_select "html[lang='pt-BR']"
+    assert_select "nav a[aria-label=?][href=?]", "Guistoff081, Elisson Guímel, página inicial", "/pt-br"
     assert_select "h1", "Engenheiro de Software Sênior"
     assert_select "link[rel=canonical][href='https://guistoff081.dev/pt-br']"
     assert_select "link[rel=alternate][hreflang=en][href='https://guistoff081.dev/']"

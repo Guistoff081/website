@@ -147,6 +147,15 @@ jobs:
           bash script/smoke-production.sh http://127.0.0.1:3080 portfolio.atlantissoftwaresolutions.com.br
           test "$(docker exec portfolio-ci id -u)" != "0"
 
+      - name: Verify the same image on a staging hostname
+        run: |
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run --detach --name portfolio-staging-ci --publish 127.0.0.1:3081:80 \
+            --env PORTFOLIO_HOST=portfolio-staging.example.test \
+            --env PORTFOLIO_CANONICAL_HOST=portfolio.atlantissoftwaresolutions.com.br \
+            --env SECRET_KEY_BASE portfolio-ci
+          bash script/smoke-production.sh http://127.0.0.1:3081 portfolio-staging.example.test portfolio.atlantissoftwaresolutions.com.br
+
       - name: Verify the production job worker
         run: |
           docker exec -i portfolio-ci bin/rails runner - <<'RUBY'
@@ -192,4 +201,5 @@ jobs:
         if: failure()
         run: |
           docker logs portfolio-ci || true
+          docker logs portfolio-staging-ci || true
           docker logs portfolio-restored-ci || true

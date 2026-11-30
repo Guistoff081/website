@@ -46,6 +46,18 @@ cases = [
       <h2>Product scope</h2>
       <p>SaberPay is a SaaS project for school billing. It brings payment collection, overdue accounts, and routine operational workflows into one product.</p>
     HTML
+  },
+  {
+    slug: "cesar-hp-rd",
+    title: "CESAR · Software integration for HP Inc. R&D",
+    description: "Enterprise research and development in device management, printing, and applied generative AI.",
+    tags: "Enterprise R&D, Applied AI, Integrations",
+    body: <<~HTML
+      <h2>Context</h2>
+      <p>I worked on HP Inc. research and development related to device management and printing as a software engineer employed by CESAR.</p>
+      <h2>Scope of the work</h2>
+      <p>My work included integrating software and generative AI in a global product environment. The engineering stack included Python, Node.js, and TypeScript.</p>
+    HTML
   }
 ]
 

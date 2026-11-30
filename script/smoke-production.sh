@@ -46,7 +46,7 @@ expect_text() {
 
 request --fail --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 20 "$origin/up" >/dev/null
 
-for path in / /pt-br /about /contact /resume /pt-br/resume /cases /cases/guardcenter /posts /posts/characterization-tests-before-refactoring; do
+for path in / /pt-br /about /contact /resume /pt-br/resume /cases /cases/guardcenter /cases/cesar-hp-rd /posts /posts/characterization-tests-before-refactoring; do
   expect_status "$path" 200
   echo "PASS $path"
 done
@@ -64,14 +64,19 @@ else
 fi
 echo "PASS localized metadata and stylesheet"
 
+case_html=$(request --fail "$origin/cases/cesar-hp-rd")
+expect_text "$case_html" "employed by CESAR" "CESAR employment attribution"
+echo "PASS CESAR case attribution"
+
 sitemap=$(request --fail "$origin/sitemap.xml")
 expect_text "$sitemap" "<loc>$canonical_origin/pt-br</loc>" 'Portuguese profile in sitemap'
-expect_text "$sitemap" "<loc>$canonical_origin/cases/guardcenter</loc>" 'published case in sitemap'
+expect_text "$sitemap" "<loc>$canonical_origin/cases/guardcenter</loc>" 'published GuardCenter case in sitemap'
+expect_text "$sitemap" "<loc>$canonical_origin/cases/cesar-hp-rd</loc>" 'published CESAR case in sitemap'
 robots=$(request --fail "$origin/robots.txt")
 if [[ $host == "$canonical_host" ]]; then
   expect_text "$robots" "Sitemap: $canonical_origin/sitemap.xml" 'sitemap URL in robots.txt'
 else
-  expect_text "$robots" $'Disallow: /\n' 'staging robots policy'
+  expect_text $'\n'"$robots"$'\n' $'\nDisallow: /\n' 'staging robots policy'
 fi
 echo "PASS sitemap and robots"
 
