@@ -31,6 +31,16 @@ The default canonical site is `https://guistoff081.dev`. Set `PORTFOLIO_CANONICA
 4. Create or rotate the admin from an interactive container terminal using `bin/rails portfolio:admin`. This invalidates that user’s existing sessions. A migration retires the development password if it was present from the original seed.
 5. Route the canonical domain over HTTPS. Verify `/up`, `/`, `/cases`, a seeded case, `/posts`, `/resume`, and `/sitemap.xml`. Confirm login, publishing, draft privacy, résumé printing, and keyboard navigation. Use the same verification in staging before a release.
 
+The production container starts the Solid Queue supervisor with Puma so it processes email and Active Storage jobs. Set `SOLID_QUEUE_IN_PUMA=false` only when running a separate worker with `bin/jobs` against the same databases and uploads. Use a single web instance with the SQLite volume.
+
+After deploying, run the HTTP smoke test with the chosen hostname. HTTPS mode checks the public proxy, the bilingual pages, canonical metadata, a stylesheet, the sitemap and admin redirection.
+
+```bash
+bash script/smoke-production.sh https://portfolio.atlantissoftwaresolutions.com.br
+```
+
+For a staging URL with a different canonical hostname, pass the staging hostname and production hostname as the second and third arguments. Run it from a machine that can reach the protected staging proxy.
+
 Password reset email is enabled if `PORTFOLIO_SMTP_HOST` is set. Configure `PORTFOLIO_SMTP_PORT` (defaults to `587`), `PORTFOLIO_SMTP_USERNAME`, `PORTFOLIO_SMTP_PASSWORD`, and a verified `PORTFOLIO_MAIL_FROM` in the hosting panel. An operator can always rotate the password via the interactive task.
 
 Before replacing a production image, record its tag and take a consistent backup of the storage volume, including the SQLite databases and uploads. Revert by restoring the previous image and the matching volume backup if the migration is incompatible. Keep credentials and backups outside the repository. For Kamal, set the actual deployment host and registry in `config/deploy.yml` before invoking it.
