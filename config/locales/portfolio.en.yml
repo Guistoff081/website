@@ -29,7 +29,7 @@ en:
       meta: "About Elisson Guímel, a senior software engineer working on production software, cloud and applied AI."
       intro: "Senior software engineer, tech lead and co-founder of Atlantis Software Solutions."
       how: "How I work"
-      experience: "I’ve worked with Ruby on Rails in production since 2020. My experience includes security and logistics operations, credit and payment platforms, public-sector systems, omnichannel customer service, enterprise R&D, DevSecOps, and applied AI. Since 2022 most of my client work has been contracted through Atlantis, where I act as principal engineer and technical lead. I co-founded Atlantis with Ana Carolina Torchia, out of two passions we share: the ocean and nature, and antiquity, its myths and relics. That is where the name comes from, and why our first projects were environmental proofs of concept."
+      experience_html: "I’ve worked with Ruby on Rails in production since 2020. My experience includes security and logistics operations, credit and payment platforms, public-sector systems, omnichannel customer service, enterprise R&D, DevSecOps, and applied AI. Since 2022 most of my client work has been contracted through Atlantis, where I act as principal engineer and technical lead. I co-founded Atlantis with my wife, %{ana}, out of two passions we share: the ocean and nature, and antiquity, its myths and relics. That is where the name comes from, and why our first projects were environmental proofs of concept."
       approach: "I start by understanding the system and the workflows people rely on. I design for incremental change, validate behavior with tests, and use production signals to evaluate what changed."
       agents: "I use AI agents for code exploration, testing, and bounded changes. I define what they can access and how their work will be verified, and review the changes before they ship."
       tools: "Core tools"
@@ -63,7 +63,7 @@ en:
           title: "Co-founder · Principal Software Engineer & Tech Lead"
           period: "Feb 2022 – present"
           points:
-            - "Co-founded, with Ana Carolina Torchia (CFO), a software engineering and technical consulting company that works as an extension of client teams."
+            - "Co-founded, with my wife Ana Carolina Torchia (CFO), a software engineering and technical consulting company that works as an extension of client teams."
             - "Lead every engagement as principal engineer, from scope and architecture to deployment and production support."
             - "Build Atlantis products such as SaberPay and Step for private schools, and proofs of concept such as Fiscalixo and Reef."
         - company: "RW Interactive"
@@ -96,7 +96,7 @@ en:
           atlantis: true
           points:
             - "Developed a checkout-as-a-service platform: one dynamic, merchant-branded checkout connected to every payment method the merchant enables."
-            - "Implemented a large share of the payment integrations, including Stripe, Asaas, and AbacatePay, plus direct boleto integrations through CNAB files with Daycoval, Inter, Itaú, and Bradesco, and Pix."
+            - "Implemented a large share of the payment integrations, including Stripe, Asaas, Iugu, CashU, and Celcoin, plus digital banks and wallets such as PicPay, Mercado Pago, PagBank, and Nubank, and Pix."
             - "Worked on Shopify and WooCommerce connectors for a platform processing over 150,000 transactions per month."
         - company: "WTF Tecnologia"
           title: "System Developer"
@@ -111,7 +111,7 @@ en:
           atlantis: true
           points:
             - "Developed an integrated management system for city halls and municipal councils, turning procurement, accounting, and tax requirements into features."
-            - "Integrated modules and reduced technical debt in production."
+            - "Integrated modules, implemented digital signatures, and reduced technical debt in production."
         - company: "4jobs.dev"
           title: "Full-Stack Engineer"
           period: "Jun 2023 – Dec 2023"
@@ -122,7 +122,8 @@ en:
           period: "Jan 2022 – Jul 2023"
           atlantis: true
           points:
-            - "Developed features and integrations for a B2B fintech offering corporate credit analysis, receivables anticipation, and debentures, including credit-analysis scripts."
+            - "Developed features and integrations for a B2B fintech offering corporate credit analysis, receivables anticipation, supplier-risk (risco sacado) operations, and debentures, including credit-analysis scripts."
+            - "Integrated payment providers (Asaas, CashU, Celcoin) and banks (BTG, Daycoval, Itaú, Bradesco, Inter): wrote CNAB 240 and 400 files by hand from the banks’ specifications and sent them straight to the bank integrations, with no manual upload, plus Excel and CSV exports and digital signatures."
             - "Led the testing effort that raised automated coverage from about 45% to 98% with RSpec, Cucumber, and Capybara."
             - "Designed SQL data models, improved queries, and mentored junior engineers."
         - company: "GuardCenter"
