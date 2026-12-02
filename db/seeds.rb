@@ -101,7 +101,7 @@ cases = [
     tags: "Enterprise R&D, Node.js, Microfrontends, Applied AI",
     body: <<~HTML
       <h2>Context</h2>
-      <p>From May to December 2024 I worked at CESAR as a software engineer on an HP research and development project. The product manages and monitors printers and multifunction devices for small and medium businesses through the web.</p>
+      <p>From May to December 2024 I was employed by CESAR as a software engineer on an HP research and development project. The product manages and monitors printers and multifunction devices for small and medium businesses through the web.</p>
       <h2>What I worked on</h2>
       <ul>
         <li>Node.js services and API integrations for device management and telemetry.</li>
