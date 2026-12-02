@@ -1,5 +1,5 @@
 <% page_metadata(t("portfolio.nav.about"), t("portfolio.about.meta")) %>
-<% portfolio_structured_data("ProfilePage", url: portfolio_url, mainEntity: portfolio_author) %>
+<% portfolio_structured_data("ProfilePage", url: portfolio_url, mainEntity: portfolio_profile) %>
 
 <section class="hero-abyss">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -19,12 +19,19 @@
         <div class="card-body">
           <h2 class="card-title text-primary"><%= t("portfolio.about.tools") %></h2>
           <ul class="flex flex-wrap gap-2">
-            <% ["Ruby on Rails", "TypeScript", "React", "PostgreSQL", "AWS", "Docker"].each do |tool| %>
+            <% portfolio_core_tools.each do |tool| %>
               <li class="badge badge-soft badge-primary tropic-chip"><%= tool %></li>
             <% end %>
           </ul>
         </div>
       </section>
     </div>
+    <p class="mt-6">
+      <%= link_to t("portfolio.nav.resume"), resume_path(locale: params[:locale]), class: "link link-primary" %>
+      <span aria-hidden="true"> · </span>
+      <%= link_to t("portfolio.home.work"), cases_path, class: "link link-primary" %>
+      <span aria-hidden="true"> · </span>
+      <%= link_to t("portfolio.home.cta_contact"), contact_path(locale: params[:locale]), class: "link link-primary" %>
+    </p>
   </div>
 </section>

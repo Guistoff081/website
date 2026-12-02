@@ -11,4 +11,9 @@ class SitemapsController < ApplicationController
   def robots
     render formats: :text
   end
+
+  def llms
+    expires_in 1.hour, public: true
+    render formats: :text
+  end
 end
