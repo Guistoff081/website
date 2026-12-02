@@ -96,7 +96,7 @@ en:
           atlantis: true
           points:
             - "Developed a checkout-as-a-service platform: one dynamic, merchant-branded checkout connected to every payment method the merchant enables."
-            - "Implemented a large share of the payment integrations, including Stripe, Asaas, and AbacatePay, plus direct boleto integrations through CNAB files with Daycoval, Inter, Itaú, and Bradesco, and Pix."
+            - "Implemented a large share of the payment integrations, including Stripe, Asaas, Iugu, CashU, and Celcoin, plus digital banks and wallets such as PicPay, Mercado Pago, PagBank, and Nubank, and Pix."
             - "Worked on Shopify and WooCommerce connectors for a platform processing over 150,000 transactions per month."
         - company: "WTF Tecnologia"
           title: "System Developer"
@@ -111,7 +111,7 @@ en:
           atlantis: true
           points:
             - "Developed an integrated management system for city halls and municipal councils, turning procurement, accounting, and tax requirements into features."
-            - "Integrated modules and reduced technical debt in production."
+            - "Integrated modules, implemented digital signatures, and reduced technical debt in production."
         - company: "4jobs.dev"
           title: "Full-Stack Engineer"
           period: "Jun 2023 – Dec 2023"
@@ -122,7 +122,8 @@ en:
           period: "Jan 2022 – Jul 2023"
           atlantis: true
           points:
-            - "Developed features and integrations for a B2B fintech offering corporate credit analysis, receivables anticipation, and debentures, including credit-analysis scripts."
+            - "Developed features and integrations for a B2B fintech offering corporate credit analysis, receivables anticipation, supplier-risk (risco sacado) operations, and debentures, including credit-analysis scripts."
+            - "Integrated payment providers (Asaas, CashU, Celcoin) and banks (BTG, Daycoval, Itaú, Bradesco, Inter): wrote CNAB 240 and 400 files by hand from the banks’ specifications and sent them straight to the bank integrations, with no manual upload, plus Excel and CSV exports and digital signatures."
             - "Led the testing effort that raised automated coverage from about 45% to 98% with RSpec, Cucumber, and Capybara."
             - "Designed SQL data models, improved queries, and mentored junior engineers."
         - company: "GuardCenter"
