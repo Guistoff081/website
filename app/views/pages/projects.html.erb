@@ -1,0 +1,28 @@
+<% page_metadata(t("portfolio.projects.title"), t("portfolio.projects.meta")) %>
+
+<section class="hero-abyss">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <%= render "shared/section_header", title: t("portfolio.projects.title"), subtitle: t("portfolio.projects.intro") %>
+
+    <% t("portfolio.projects.groups").each_with_index do |group, index| %>
+      <section class="mt-12" aria-labelledby="projects-group-<%= index %>">
+        <h2 id="projects-group-<%= index %>" class="text-2xl process-title text-secondary"><%= group[:name] %></h2>
+        <p class="mt-1 opacity-80"><%= group[:description] %></p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <% group[:items].each do |project| %>
+            <article class="card card-border case-card">
+              <div class="card-body">
+                <h3 class="card-title"><%= project[:name] %></h3>
+                <p class="opacity-80"><%= project[:summary] %></p>
+                <p class="text-sm text-primary"><%= project[:stack] %></p>
+                <% if project[:url] %>
+                  <%= link_to t("portfolio.projects.repository"), project[:url], class: "link link-primary link-hover text-sm", aria: { label: "#{t("portfolio.projects.repository")}: #{project[:name]}" } %>
+                <% end %>
+              </div>
+            </article>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+</section>

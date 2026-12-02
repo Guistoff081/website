@@ -1,74 +1,153 @@
+# Case studies listed here are kept in sync on every `bin/rails db:seed`.
+# Cases created through the admin with other slugs are left untouched.
 cases = [
   {
     slug: "guardcenter",
-    title: "GuardCenter · Modernizing a mission-critical platform",
-    description: "Incremental modernization of security and logistics software, customer-facing applications, and integrations.",
-    tags: "Rails, Modernization, Integrations",
+    title: "GuardCenter · Product engineering for security operations",
+    description: "Leading new customer-facing products, authentication, tracking integrations, and the incremental modernization of a mission-critical Rails platform.",
+    tags: "Rails, Next.js, Tech Lead, Integrations",
     body: <<~HTML
       <h2>Context</h2>
-      <p>GuardCenter’s products support security and logistics operations. Existing operational workflows had to remain available as the platform and its customer-facing applications evolved.</p>
+      <p>GuardCenter runs armed escort and security operations. Its core platform, the SGC, covers real-time monitoring, routes, billing, customers, and field agents, and it cannot stop while it changes.</p>
       <h2>My role</h2>
-      <p>I first joined as an intern and later as a junior engineer under CLT employment. I returned for a separate modernization engagement contracted through Atlantis Software Solutions.</p>
-      <h2>What the work covered</h2>
-      <p>I worked on the evolution of operational and customer-facing software, API integrations, and engineering workflows for adopting AI agents. The work used Ruby on Rails and React/Next.js and focused on making changes incrementally within an operating system.</p>
+      <p>I started at GuardCenter as an intern and junior engineer between 2020 and 2022. Since November 2024 I have been the tech lead and senior engineer, contracted through Atlantis Software Solutions. I am responsible for structuring the platform’s evolution, not only for modernizing it.</p>
+      <h2>What the work covers</h2>
+      <ul>
+        <li>New customer-facing products that help GuardCenter serve more clients and open new sales channels, starting with a standalone customer portal in Next.js and TypeScript, with domain and data ownership defined between the portal and the SGC.</li>
+        <li>Cross-system authentication with Devise and Devise-JWT, and OAuth single sign-on with Doorkeeper.</li>
+        <li>A multi-provider satellite-tracking architecture, including the Autotrac integration, that routes each vehicle to its configured provider and feeds telemetry into operations.</li>
+        <li>A facial-capture application for field agents built with Preact, TypeScript, Bun, AWS SAM, and the Serverless Framework.</li>
+        <li>Incremental modernization of the SGC on Ruby 4 and Rails 8.1, with 1,126 automated examples, RuboCop, Brakeman, and dependency auditing in CI.</li>
+        <li>Structured AI-assisted engineering: versioned context, reusable agent workflows, MCP integrations, automated checks, and human review.</li>
+      </ul>
     HTML
   },
   {
     slug: "creditcorpbr",
-    title: "CreditCorpBR · Improving fintech engineering quality",
-    description: "Expanded automated coverage and worked on database performance and production reliability.",
-    tags: "Rails, Fintech, Testing",
+    title: "CreditCorpBR · B2B credit and receivables platform",
+    description: "Features and integrations for corporate credit analysis, receivables anticipation, and debentures, plus a testing effort that raised coverage from 45% to 98%.",
+    tags: "Rails, Fintech, Credit, Testing",
     body: <<~HTML
       <h2>Context</h2>
-      <p>I worked as a contractor on a production fintech application. The engagement covered automated testing, database performance, and reliability.</p>
-      <h2>Result</h2>
-      <p>Automated test coverage increased from approximately 45% to 98% during the engagement. The broader engineering work included SQL and database performance and changes to the application’s architecture.</p>
+      <p>CreditCorpBR is a B2B fintech that analyzes the credit of companies, anticipates receivables, and handles debenture operations. I worked there from January 2022 to July 2023, contracted through Atlantis.</p>
+      <h2>What I built</h2>
+      <ul>
+        <li>Features and integrations for the credit products, including scripts that analyze the credit of client companies.</li>
+        <li>SQL data models and query and configuration improvements for data integrity.</li>
+        <li>A testing effort with RSpec, Cucumber, Capybara, and Cuprite that raised the reported automated coverage from about 45% to 98%.</li>
+      </ul>
+      <p>I also reviewed code, mentored junior engineers, and supported deployments on Heroku and AWS. The stack was Ruby on Rails and Vue.js.</p>
     HTML
   },
   {
     slug: "classepay",
-    title: "ClassePay · Checkout and payment integrations",
-    description: "Engineering work on a high-volume checkout platform and its payment-provider integrations.",
-    tags: "Payments, Integrations, Fintech",
+    title: "ClassePay · One checkout for every payment method",
+    description: "A checkout-as-a-service platform: payment-provider, bank, and Pix integrations behind one merchant-branded checkout processing 150,000+ transactions a month.",
+    tags: "Rails, Payments, Integrations, Fintech",
     body: <<~HTML
       <h2>Context</h2>
-      <p>I worked as a contractor on a checkout platform processing 150,000+ transactions per month with 80+ payment-provider integrations.</p>
-      <h2>What the work covered</h2>
-      <p>The engagement covered checkout engineering, third-party payment integrations, and asynchronous workflows. The transaction volume and integration count describe the platform at the time of the engagement.</p>
+      <p>ClassePay offered checkout as a service. A merchant got a single, dynamic checkout page with its own branding, connected to every payment method it chose to offer. The platform processed over 150,000 transactions a month. ClassePay later joined ID2 Venture Capital’s fintech builder and became NovoSaque, with a stronger focus on credit; I left during that transition.</p>
+      <h2>What I built</h2>
+      <ul>
+        <li>A large share of the payment-provider integrations, including Stripe, Asaas, and AbacatePay.</li>
+        <li>Direct bank integrations with Daycoval, Inter, Itaú, and Bradesco for boleto issuance and processing through CNAB files, and Pix through bank APIs and providers.</li>
+        <li>The unified checkout experience that keeps the customer inside the merchant’s site, and the Shopify and WooCommerce connectors.</li>
+        <li>Infrastructure, observability, and end-to-end tests with Capybara and Cuprite for payment flows.</li>
+      </ul>
+      <p>I worked there from January to June 2024, contracted through Atlantis.</p>
     HTML
   },
   {
-    slug: "saberpay",
-    title: "SaberPay · School billing software",
-    description: "SaaS for school billing, overdue accounts, and operational automation.",
-    tags: "Fintech, Rails",
+    slug: "rw-interactive",
+    title: "RW Interactive · DevSecOps and incident response",
+    description: "Full-stack and DevSecOps work for international clients, including the response to a security incident on a client’s critical system.",
+    tags: "DevSecOps, Security, Terraform, Kubernetes",
     body: <<~HTML
-      <h2>Product scope</h2>
-      <p>SaberPay is a SaaS project for school billing. It brings payment collection, overdue accounts, and routine operational workflows into one product.</p>
+      <h2>Context</h2>
+      <p>RW Interactive is a digital agency in Portugal that builds websites and platforms for international clients. From August 2025 to January 2026 I worked with them through Atlantis as a full-stack and DevSecOps engineer, on a global contract.</p>
+      <h2>Everyday work</h2>
+      <ul>
+        <li>Applications for clients with Laravel, Node.js, Next.js, React, Vue, and the TALL stack, including IoT device integrations.</li>
+        <li>Environments on AWS, GCP, and Hetzner provisioned with Terraform, and workloads on Kubernetes and Docker Swarm.</li>
+        <li>CI/CD pipelines and smaller Docker images, with Snyk, Wapiti, and Trivy in the pipeline and New Relic, Grafana, Prometheus, and Sentry for observability.</li>
+        <li>LLM features through Amazon Bedrock, OpenRouter, and OpenAI.</li>
+      </ul>
+      <h2>Incident response</h2>
+      <p>One client relied on a critical system that it had built itself and that had no DevOps support. RW Interactive took over its operation. The system was repeatedly taken down by automated scanners and then compromised.</p>
+      <p>I first delivered an incident report with the required actions, prepared with the help of AI tools. After the client approved it, we moved the data and the application under our control, rebuilt the application with corrected authentication, monitoring, and intrusion protection, deployed it across multiple availability zones, and fixed vulnerable dependencies in its Docker images. We asked the client to rotate credentials, delivered a security roadmap, and kept improving authentication afterwards.</p>
+    HTML
+  },
+  {
+    slug: "bora-impactar",
+    title: "Bora Impactar · Public platform for social impact",
+    description: "End-to-end development of Recife City Hall’s platform that connects social-impact organizations and projects.",
+    tags: "Rails, React, Elasticsearch, GovTech",
+    body: <<~HTML
+      <h2>Context</h2>
+      <p><a href="https://boraimpactar.recife.pe.gov.br/">Bora Impactar</a> is Recife City Hall’s platform that connects social-impact organizations with projects and supporters. I led its development at Roadmapps from October 2024 to March 2025, contracted through Atlantis.</p>
+      <h2>What I built</h2>
+      <ul>
+        <li>The Ruby on Rails backend and responsive interfaces with React and Material UI.</li>
+        <li>Search and filters with Elasticsearch, so people can discover institutions and initiatives.</li>
+        <li>Background processing with polling to keep the interface up to date.</li>
+        <li>A faster frontend workflow with Bun, Vite, and Vite Rails.</li>
+      </ul>
     HTML
   },
   {
     slug: "cesar-hp-rd",
-    title: "CESAR · Software integration for HP Inc. R&D",
-    description: "Enterprise research and development in device management, printing, and applied generative AI.",
-    tags: "Enterprise R&D, Applied AI, Integrations",
+    title: "CESAR · HP device-management R&D",
+    description: "Research and development for web-based management of printers and multifunction devices, with microfrontends and AI-enabled features.",
+    tags: "Enterprise R&D, Node.js, Microfrontends, Applied AI",
     body: <<~HTML
       <h2>Context</h2>
-      <p>I worked on HP Inc. research and development related to device management and printing as a software engineer employed by CESAR.</p>
-      <h2>Scope of the work</h2>
-      <p>My work included integrating software and generative AI in a global product environment. The engineering stack included Python, Node.js, and TypeScript.</p>
+      <p>From May to December 2024 I worked at CESAR as a software engineer on an HP research and development project. The product manages and monitors printers and multifunction devices for small and medium businesses through the web.</p>
+      <h2>What I worked on</h2>
+      <ul>
+        <li>Node.js services and API integrations for device management and telemetry.</li>
+        <li>Interfaces in React, Vue, and Angular organized as microfrontends.</li>
+        <li>AI-enabled widgets and features in the device-management interfaces.</li>
+        <li>More automated tests with Jest and Vitest.</li>
+      </ul>
+      <p>During this period I also contributed to EcoQuantum, a carbon-credit project that started inside CESAR.</p>
+    HTML
+  },
+  {
+    slug: "wtf-omnichannel",
+    title: "WTF Tecnologia · Omnichannel customer service",
+    description: "Customer-service products with automated flows across chat, email, voice, and WhatsApp for a contact-center group.",
+    tags: "Node.js, .NET, Vue, Chatbots",
+    body: <<~HTML
+      <h2>Context</h2>
+      <p>WTF Tecnologia, in Salvador, builds customer-service technology for a contact-center and marketing group that integrates many service channels. I worked there from January to May 2024.</p>
+      <h2>What I worked on</h2>
+      <ul>
+        <li>Cosmos, a multichannel service platform where agents manage and automate their own flows and serve customers over chat, email, voice, and WhatsApp.</li>
+        <li>Lorne, a service and calling platform for telecom operators.</li>
+        <li>Dialogflow chatbot integrations with Node.js, .NET Core, C#, and SignalR, and interfaces with Vue and Nuxt.</li>
+        <li>The company website.</li>
+      </ul>
+    HTML
+  },
+  {
+    slug: "saberpay",
+    title: "SaberPay · Financial management for small private schools",
+    description: "An Atlantis product: a multi-tenant SaaS for billing, financial health, and AI-assisted insights for schools without a finance team.",
+    tags: "Rails, SaaS, Fintech, AI",
+    body: <<~HTML
+      <h2>The problem</h2>
+      <p>Small private schools usually have an accountant focused on taxes, but nobody looking after the school’s financial health. There is no CFO or finance specialist.</p>
+      <h2>The product</h2>
+      <p>SaberPay started as billing software for a pilot school and grew into a multi-tenant SaaS for private schools. It handles billing and overdue accounts, shows the school’s financial health, and adds AI-assisted insights. It integrates with Banco Cora, the bank the pilot school uses as its main account.</p>
+      <p>SaberPay is built and operated by Atlantis Software Solutions. The <a href="/projects">projects page</a> also describes Step, the attendance system built for the same school.</p>
     HTML
   }
 ]
 
 cases.each_with_index do |item, position|
   case_study = CaseStudy.find_or_initialize_by(slug: item.fetch(:slug))
-  if case_study.new_record?
-    case_study.assign_attributes(item.except(:slug).merge(position: position + 1, published: true))
-    case_study.save!
-  elsif case_study.body.blank?
-    case_study.update!(body: item.fetch(:body))
-  end
+  case_study.assign_attributes(item.except(:slug).merge(position: position + 1, published: true))
+  case_study.save!
 end
 
 Post.find_or_create_by!(slug: "characterization-tests-before-refactoring") do |post|

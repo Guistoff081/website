@@ -4,7 +4,7 @@
       <span class="brand-wave max-sm:text-xs"><span class="cut">Guistoff</span><span class="id">081</span></span>
     <% end %>
 
-    <% links = [["work", cases_path], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
+    <% links = [["work", cases_path], ["projects", projects_path(locale: params[:locale])], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
     <ul class="menu menu-horizontal hidden gap-1 md:flex">
       <% links.each do |label, path| %>
         <li><%= link_to t("portfolio.nav.#{label}"), path, class: "abyss-link", aria: { current: ("page" if current_page?(path)) } %></li>
