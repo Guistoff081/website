@@ -103,7 +103,8 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "button", "Imprimir ou salvar em PDF"
     assert_select "link[rel=alternate][hreflang=en][href='https://guistoff081.dev/resume']"
-    assert_select "a[hreflang=en][href='/resume']", text: "English"
+    assert_select "a[hreflang=en][href='/resume'][aria-label=English]"
+    assert_select ".lang-toggle [aria-current=true][lang='pt-BR']", count: 1
 
     get resume_path
     assert_select "link[rel=alternate][hreflang='pt-BR'][href='https://guistoff081.dev/pt-br/resume']"

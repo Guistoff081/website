@@ -20,11 +20,6 @@
       </ul>
     </details>
 
-    <% languages = portfolio_language_paths %>
-    <% if I18n.locale == :"pt-BR" %>
-      <%= link_to "English", languages.fetch(:en), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "en", hreflang: "en" %>
-    <% else %>
-      <%= link_to "Português", languages&.fetch(:"pt-BR") || root_path(locale: "pt-br"), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "pt-BR", hreflang: "pt-BR" %>
-    <% end %>
+    <%= render "shared/language_toggle" %>
   </div>
 </nav>
