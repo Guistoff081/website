@@ -35,3 +35,8 @@ Template:
 - Changed: deployed the content update and the multi-agent docs (PR #17, merged by the owner).
 - Verified: CI green on the merged commits, Coolify deploy with `db:seed`, production smoke.
 - Pending / next: first admin, storage backup, maybe the landing's motion treatment here too.
+
+## 2026-12-02 · Claude Code (Claude Opus 5.5) · PRs #19, #20 and #21 → `d987c6c`
+- Changed: payment integrations corrected (#19), "my wife" with Ana Carolina's LinkedIn on About and the résumé (#20), WhatsApp contact (#21). #21 conflicted with #20 in `application_helper.rb`; both helpers were kept.
+- Verified: `db:seed`, 23 tests and RuboCop in WSL, CI green, Coolify deploy with seed, production smoke and content checks.
+- Pending / next: first admin, storage backup. Codex owns the editorial flow (GUI-P1-001) and the GuardCenter case outline (GUI-P1-002).
