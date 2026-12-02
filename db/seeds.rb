@@ -25,14 +25,15 @@ cases = [
   {
     slug: "creditcorpbr",
     title: "CreditCorpBR · B2B credit and receivables platform",
-    description: "Features and integrations for corporate credit analysis, receivables anticipation, and debentures, plus a testing effort that raised coverage from 45% to 98%.",
+    description: "Features and integrations for corporate credit analysis, receivables anticipation, supplier risk, and debentures, plus a testing effort that raised coverage from 45% to 98%.",
     tags: "Rails, Fintech, Credit, Testing",
     body: <<~HTML
       <h2>Context</h2>
-      <p>CreditCorpBR is a B2B fintech that analyzes the credit of companies, anticipates receivables, and handles debenture operations. I worked there from January 2022 to July 2023, contracted through Atlantis.</p>
+      <p>CreditCorpBR is a B2B fintech that analyzes the credit of companies, anticipates receivables, and handles supplier-risk (risco sacado) and debenture operations. I worked there from January 2022 to July 2023, contracted through Atlantis.</p>
       <h2>What I built</h2>
       <ul>
         <li>Features and integrations for the credit products, including scripts that analyze the credit of client companies.</li>
+        <li>Integrations with payment providers (Asaas, CashU, Celcoin) and banks (BTG, Daycoval, Itaú, Bradesco, Inter). I wrote the CNAB 240 and 400 files by hand from the banks’ specifications and sent them straight to the bank integrations, so nobody had to upload them manually. I also built Excel and CSV exports and digital signatures.</li>
         <li>SQL data models and query and configuration improvements for data integrity.</li>
         <li>A testing effort with RSpec, Cucumber, Capybara, and Cuprite that raised the reported automated coverage from about 45% to 98%.</li>
       </ul>
@@ -49,8 +50,8 @@ cases = [
       <p>ClassePay offered checkout as a service. A merchant got a single, dynamic checkout page with its own branding, connected to every payment method it chose to offer. The platform processed over 150,000 transactions a month. ClassePay later joined ID2 Venture Capital’s fintech builder and became NovoSaque, with a stronger focus on credit; I left during that transition.</p>
       <h2>What I built</h2>
       <ul>
-        <li>A large share of the payment-provider integrations, including Stripe, Asaas, and AbacatePay.</li>
-        <li>Direct bank integrations with Daycoval, Inter, Itaú, and Bradesco for boleto issuance and processing through CNAB files, and Pix through bank APIs and providers.</li>
+        <li>A large share of the payment-provider integrations, including Stripe, Asaas, Iugu, CashU, and Celcoin.</li>
+        <li>Digital banks and wallets such as PicPay, Mercado Pago, PagBank, and Nubank, and Pix.</li>
         <li>The unified checkout experience that keeps the customer inside the merchant’s site, and the Shopify and WooCommerce connectors.</li>
         <li>Infrastructure, observability, and end-to-end tests with Capybara and Cuprite for payment flows.</li>
       </ul>

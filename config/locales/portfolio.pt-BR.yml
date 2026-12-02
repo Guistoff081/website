@@ -96,7 +96,7 @@ pt-BR:
           atlantis: true
           points:
             - "Desenvolvi uma plataforma de checkout como serviço: uma tela única e dinâmica, com a marca do lojista, ligada a todos os meios de pagamento que ele quisesse oferecer."
-            - "Implementei boa parte das integrações de pagamento, como Stripe, Asaas e AbacatePay, além de boletos via CNAB direto com Daycoval, Inter, Itaú e Bradesco, e Pix."
+            - "Implementei boa parte das integrações de pagamento, como Stripe, Asaas, Iugu, CashU e Celcoin, além de bancos digitais e carteiras como PicPay, Mercado Pago, PagBank e Nubank, e Pix."
             - "Trabalhei nos conectores para Shopify e WooCommerce de uma plataforma com mais de 150 mil transações por mês."
         - company: "WTF Tecnologia"
           title: "Desenvolvedor de Sistemas"
@@ -111,7 +111,7 @@ pt-BR:
           atlantis: true
           points:
             - "Desenvolvi um sistema integrado de gestão para prefeituras e câmaras municipais, transformando requisitos de compras, contabilidade e tributos em funcionalidades."
-            - "Integrei módulos e reduzi a dívida técnica em produção."
+            - "Integrei módulos, implementei assinatura digital e reduzi a dívida técnica em produção."
         - company: "4jobs.dev"
           title: "Engenheiro Full-Stack"
           period: "jun 2023 – dez 2023"
@@ -122,7 +122,8 @@ pt-BR:
           period: "jan 2022 – jul 2023"
           atlantis: true
           points:
-            - "Desenvolvi features e integrações para uma fintech B2B de análise de crédito de empresas, antecipação de recebíveis e debêntures, incluindo scripts de análise de crédito."
+            - "Desenvolvi features e integrações para uma fintech B2B de análise de crédito de empresas, antecipação de recebíveis, risco sacado e debêntures, incluindo scripts de análise de crédito."
+            - "Integrei gateways de pagamento (Asaas, CashU, Celcoin) e bancos (BTG, Daycoval, Itaú, Bradesco, Inter): escrevi na mão os arquivos CNAB 240 e 400 a partir da documentação dos bancos e os enviava direto para as integrações bancárias, sem upload manual, além de exportações em Excel e CSV e assinatura digital."
             - "Liderei os testes que levaram a cobertura automatizada de cerca de 45% para 98%, com RSpec, Cucumber e Capybara."
             - "Modelei os dados em SQL, otimizei consultas e fui mentor de engenheiros júnior."
         - company: "GuardCenter"
