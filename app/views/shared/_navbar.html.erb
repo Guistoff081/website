@@ -4,7 +4,7 @@
       <span class="brand-wave max-sm:text-xs"><span class="cut">Guistoff</span><span class="id">081</span></span>
     <% end %>
 
-    <% links = [["work", cases_path], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
+    <% links = [["work", cases_path], ["projects", projects_path(locale: params[:locale])], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
     <ul class="menu menu-horizontal hidden gap-1 md:flex">
       <% links.each do |label, path| %>
         <li><%= link_to t("portfolio.nav.#{label}"), path, class: "abyss-link", aria: { current: ("page" if current_page?(path)) } %></li>
@@ -20,11 +20,6 @@
       </ul>
     </details>
 
-    <% languages = portfolio_language_paths %>
-    <% if I18n.locale == :"pt-BR" %>
-      <%= link_to "English", languages.fetch(:en), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "en", hreflang: "en" %>
-    <% else %>
-      <%= link_to "Português", languages&.fetch(:"pt-BR") || root_path(locale: "pt-br"), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "pt-BR", hreflang: "pt-BR" %>
-    <% end %>
+    <%= render "shared/language_toggle" %>
   </div>
 </nav>

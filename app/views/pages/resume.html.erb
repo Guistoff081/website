@@ -11,29 +11,57 @@
     </div>
 
     <div class="mt-10 grid gap-6 lg:grid-cols-3">
-      <section class="card card-border glass-panel lg:col-span-2">
+      <section class="card card-border glass-panel lg:col-span-2" aria-labelledby="resume-experience">
         <div class="card-body">
-          <h2 class="card-title text-secondary"><%= t("portfolio.resume.experience") %></h2>
-          <dl class="mt-2 space-y-4">
-            <div><dt class="font-semibold"><%= t("portfolio.resume.guardcenter") %></dt><dd><%= t("portfolio.resume.guardcenter_body") %></dd></div>
-            <div><dt class="font-semibold"><%= t("portfolio.resume.creditcorp") %></dt><dd><%= t("portfolio.resume.creditcorp_body") %></dd></div>
-            <div><dt class="font-semibold"><%= t("portfolio.resume.classepay") %></dt><dd><%= t("portfolio.resume.classepay_body") %></dd></div>
-            <div><dt class="font-semibold"><%= t("portfolio.resume.cesar") %></dt><dd><%= t("portfolio.resume.cesar_body") %></dd></div>
-          </dl>
+          <h2 id="resume-experience" class="card-title text-secondary"><%= t("portfolio.resume.experience") %></h2>
+          <ol class="mt-2 space-y-6">
+            <% t("portfolio.resume.roles").each do |role| %>
+              <li class="resume-role">
+                <h3 class="font-semibold"><%= role[:company] %> · <%= role[:title] %></h3>
+                <p class="text-sm opacity-70">
+                  <%= role[:period] %><%= " · #{role[:location]}" if role[:location] %>
+                </p>
+                <% if role[:atlantis] %>
+                  <p class="badge badge-soft badge-primary mt-1"><%= t("portfolio.resume.through_atlantis") %></p>
+                <% end %>
+                <ul class="mt-2 list-disc space-y-1 pl-5">
+                  <% role[:points].each do |point| %>
+                    <li><%= point %></li>
+                  <% end %>
+                </ul>
+              </li>
+            <% end %>
+          </ol>
         </div>
       </section>
 
-      <section class="card card-border process-card">
-        <div class="card-body">
-          <h2 class="card-title text-secondary"><%= t("portfolio.resume.focus") %></h2>
-          <ul class="list-disc space-y-2 pl-5">
-            <li><%= t("portfolio.resume.stack") %></li>
-            <li><%= t("portfolio.resume.systems") %></li>
-            <li><%= t("portfolio.resume.cloud") %></li>
-            <li><%= t("portfolio.resume.ai") %></li>
-          </ul>
-        </div>
-      </section>
+      <div class="space-y-6">
+        <section class="card card-border process-card" aria-labelledby="resume-focus">
+          <div class="card-body">
+            <h2 id="resume-focus" class="card-title text-secondary"><%= t("portfolio.resume.focus") %></h2>
+            <ul class="list-disc space-y-2 pl-5">
+              <% %w[stack systems cloud security ai].each do |key| %>
+                <li><%= t("portfolio.resume.#{key}") %></li>
+              <% end %>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card card-border process-card" aria-labelledby="resume-education">
+          <div class="card-body">
+            <h2 id="resume-education" class="card-title text-secondary"><%= t("portfolio.resume.education") %></h2>
+            <ul class="space-y-3">
+              <% t("portfolio.resume.schools").each do |school| %>
+                <li>
+                  <p class="font-semibold"><%= school[:name] %></p>
+                  <p><%= school[:degree] %></p>
+                  <p class="text-sm opacity-70"><%= school[:period] %></p>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 </section>

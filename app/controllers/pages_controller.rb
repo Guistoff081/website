@@ -16,6 +16,9 @@ class PagesController < ApplicationController
   def contact
   end
 
+  def projects
+  end
+
   private
     def use_page_locale(&action)
       I18n.with_locale(params[:locale] == "pt-br" ? :"pt-BR" : :en, &action)

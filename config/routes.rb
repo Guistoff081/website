@@ -19,6 +19,7 @@ Rails.application.routes.draw do
     get "/", to: "pages#home", as: :root
     get "about", to: "pages#about"
     get "resume", to: "pages#resume"
+    get "projects", to: "pages#projects"
     get "contact", to: "pages#contact"
   end
 

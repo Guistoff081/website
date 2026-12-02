@@ -162,6 +162,46 @@ main::after {
   backdrop-filter: blur(14px);
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgb(155 179 201 / 22%);
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.lang-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: rgb(214 226 238 / 72%);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+a.lang-option:hover,
+a.lang-option:focus-visible {
+  color: var(--color-primary);
+  background: rgb(0 229 255 / 8%);
+}
+
+.lang-option.is-current {
+  color: var(--color-base-100);
+  background: var(--color-primary);
+  font-weight: 700;
+}
+
+.lang-flag {
+  flex: none;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 20%);
+}
+
 .brand-wave {
   font-family: "Space Grotesk", "Sora", sans-serif;
   letter-spacing: 0.08em;

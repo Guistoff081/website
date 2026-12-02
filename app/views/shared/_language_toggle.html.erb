@@ -1,0 +1,21 @@
+<% languages = portfolio_language_paths %>
+<% options = [
+  { code: :en, short: "EN", name: "English", lang: "en", path: languages&.fetch(:en) || root_path },
+  { code: :"pt-BR", short: "PT", name: "Português", lang: "pt-BR", path: languages&.fetch(:"pt-BR") || root_path(locale: "pt-br") }
+] %>
+<div class="lang-toggle" role="group" aria-label="<%= t("portfolio.nav.language") %>">
+  <% options.each do |option| %>
+    <% if I18n.locale == option[:code] %>
+      <span class="lang-option is-current" lang="<%= option[:lang] %>" aria-current="true" title="<%= option[:name] %>">
+        <%= render "shared/flag", code: option[:code] %>
+        <span aria-hidden="true"><%= option[:short] %></span>
+        <span class="sr-only"><%= option[:name] %></span>
+      </span>
+    <% else %>
+      <%= link_to option[:path], class: "lang-option", lang: option[:lang], hreflang: option[:lang], title: option[:name], aria: { label: option[:name] } do %>
+        <%= render "shared/flag", code: option[:code] %>
+        <span aria-hidden="true"><%= option[:short] %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

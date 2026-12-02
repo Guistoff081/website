@@ -2,7 +2,7 @@ require "test_helper"
 
 class PublicPortfolioTest < ActionDispatch::IntegrationTest
   test "public pages have stable canonical URLs and the résumé has no broken download" do
-    [ root_path, about_path, resume_path, contact_path, cases_path, posts_path ].each do |path|
+    [ root_path, about_path, resume_path, projects_path, contact_path, cases_path, posts_path ].each do |path|
       get path
       assert_response :success
       assert_select "html[lang=en]"
@@ -17,6 +17,35 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_select "link[rel=apple-touch-icon][href='/apple-touch-icon.png']", count: 1
     assert_select "meta[property='og:image'][content='https://guistoff081.dev/brand/social-en.png']", count: 1
     assert_select "meta[name='twitter:card'][content=summary_large_image]", count: 1
+  end
+
+  test "the résumé lists the full career and marks Atlantis engagements" do
+    get resume_path
+    assert_response :success
+    [ "GuardCenter", "Atlantis Software Solutions", "RW Interactive", "Roadmapps", "CESAR", "ClassePay", "WTF Tecnologia", "Nobe", "CreditCorpBR" ].each do |company|
+      assert_select "li.resume-role h3", text: /#{Regexp.escape(company)}/
+    end
+    assert_select "li.resume-role .badge", text: I18n.t("portfolio.resume.through_atlantis", locale: :en), minimum: 5
+
+    get resume_path(locale: "pt-br")
+    assert_response :success
+    assert_select "li.resume-role .badge", text: I18n.t("portfolio.resume.through_atlantis", locale: :"pt-BR"), minimum: 5
+  end
+
+  test "the projects page groups work by organization in both languages" do
+    get projects_path
+    assert_response :success
+    assert_select "h2", text: /Atlantis/
+    assert_select "h2", text: /EcoQuantum/
+    assert_select "h3", text: "SaberPay"
+    assert_select "a[href='https://github.com/Guistoff081/versync']", minimum: 1
+    assert_select "nav a[href=?]", projects_path
+
+    get projects_path(locale: "pt-br")
+    assert_response :success
+    assert_select "html[lang='pt-BR']"
+    assert_select "link[rel=canonical][href='https://guistoff081.dev/pt-br/projects']"
+    assert_select "h3", text: "SaberPay"
   end
 
   test "published cases have a detail page and drafts are private" do
@@ -74,7 +103,8 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "button", "Imprimir ou salvar em PDF"
     assert_select "link[rel=alternate][hreflang=en][href='https://guistoff081.dev/resume']"
-    assert_select "a[hreflang=en][href='/resume']", text: "English"
+    assert_select "a[hreflang=en][href='/resume'][aria-label=English]"
+    assert_select ".lang-toggle [aria-current=true][lang='pt-BR']", count: 1
 
     get resume_path
     assert_select "link[rel=alternate][hreflang='pt-BR'][href='https://guistoff081.dev/pt-br/resume']"
@@ -123,6 +153,8 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     urls = document.xpath("//s:loc", s: "http://www.sitemaps.org/schemas/sitemap/0.9").map(&:text)
     assert_includes urls, "https://guistoff081.dev#{case_path(case_studies(:one).slug)}"
     assert_includes urls, "https://guistoff081.dev#{post_path(posts(:one).slug)}"
+    assert_includes urls, "https://guistoff081.dev/projects"
+    assert_includes urls, "https://guistoff081.dev/pt-br/projects"
     assert_not_includes urls, "https://guistoff081.dev#{case_path(case_studies(:two).slug)}"
     assert_not_includes urls, "https://guistoff081.dev#{post_path(posts(:two).slug)}"
     assert urls.all? { |url| url.start_with?("https://guistoff081.dev/") }

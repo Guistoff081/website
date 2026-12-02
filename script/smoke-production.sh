@@ -46,7 +46,7 @@ expect_text() {
 
 request --fail --retry 15 --retry-all-errors --retry-delay 1 --retry-max-time 20 "$origin/up" >/dev/null
 
-for path in / /pt-br /about /contact /resume /pt-br/resume /cases /cases/guardcenter /cases/cesar-hp-rd /posts /posts/characterization-tests-before-refactoring; do
+for path in / /pt-br /about /contact /resume /pt-br/resume /projects /pt-br/projects /cases /cases/guardcenter /cases/creditcorpbr /cases/classepay /cases/rw-interactive /cases/bora-impactar /cases/cesar-hp-rd /cases/wtf-omnichannel /cases/saberpay /posts /posts/characterization-tests-before-refactoring; do
   expect_status "$path" 200
   echo "PASS $path"
 done
@@ -75,6 +75,12 @@ echo "PASS favicon, Apple icon and both social cards"
 case_html=$(request --fail "$origin/cases/cesar-hp-rd")
 expect_text "$case_html" "employed by CESAR" "CESAR employment attribution"
 echo "PASS CESAR case attribution"
+
+classepay_html=$(request --fail "$origin/cases/classepay")
+expect_text "$classepay_html" "contracted through Atlantis" "ClassePay Atlantis attribution"
+resume_html=$(request --fail "$origin/resume")
+expect_text "$resume_html" "Contracted through Atlantis Software Solutions" "résumé Atlantis badge"
+echo "PASS Atlantis engagement attribution"
 
 sitemap=$(request --fail "$origin/sitemap.xml")
 expect_text "$sitemap" "<loc>$canonical_origin/pt-br</loc>" 'Portuguese profile in sitemap'
