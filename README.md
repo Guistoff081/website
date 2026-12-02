@@ -9,7 +9,7 @@ bin/setup
 bin/dev
 ```
 
-The public profile is available in English and Brazilian Portuguese at `/pt-br`. Case studies and articles use their original editorial language. The public site has a résumé with a print/PDF view, individual cases, and a topic-filtered article archive. The initial case studies are loaded by `bin/rails db:seed`. The seed is safe to run again and preserves existing editorial changes.
+The public profile is available in English and Brazilian Portuguese at `/pt-br`. Case studies and articles use their original editorial language. The public site has a résumé with a print/PDF view, individual cases, and a topic-filtered article archive. The case studies listed in `db/seeds.rb` are upserted by `bin/rails db:seed`, which Coolify runs after every deployment. Edit those cases in `db/seeds.rb`: admin edits to them are overwritten on the next deploy. Cases with other slugs are left untouched.
 
 Create the first administrator with `bin/rails portfolio:admin` in an interactive terminal, then open `/admin`. Use ActionText in the admin to edit existing content and create new articles. A blank publication date keeps an article private. A future date schedules it. Publishing exposes the stable slug in the archive and sitemap.
 
@@ -27,7 +27,7 @@ The default canonical site is `https://guistoff081.dev`. Set `PORTFOLIO_CANONICA
 
 1. Build the repository Dockerfile. Route proxy traffic to port `80` and use `GET /up` as the health check. Keep the container port private to the proxy.
 2. Mount persistent storage at `/rails/storage` for the SQLite databases and uploads. The volume must be writable by UID/GID `1000`. Set `SECRET_KEY_BASE` to a generated secret in the hosting panel. Use `PORTFOLIO_HOST` to allow a different staging hostname and restrict access to that environment at the proxy.
-3. Start the application. The entrypoint prepares the databases. For an existing database, run `bin/rails db:seed` after migration to load any missing portfolio content.
+3. Start the application. The entrypoint prepares the databases. Configure `bin/rails db:seed` as the post-deployment command so the seeded case studies stay in sync.
 4. Create or rotate the admin from an interactive container terminal using `bin/rails portfolio:admin`. This invalidates that user’s existing sessions. A migration retires the development password if it was present from the original seed.
 5. Route the canonical domain over HTTPS. Verify `/up`, `/`, `/cases`, a seeded case, `/posts`, `/resume`, and `/sitemap.xml`. Confirm login, publishing, draft privacy, résumé printing, and keyboard navigation. Use the same verification in staging before a release.
 

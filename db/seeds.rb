@@ -10,7 +10,7 @@ cases = [
       <h2>Context</h2>
       <p>GuardCenter runs armed escort and security operations. Its core platform, the SGC, covers real-time monitoring, routes, billing, customers, and field agents, and it cannot stop while it changes.</p>
       <h2>My role</h2>
-      <p>I started at GuardCenter as an intern and junior engineer between 2020 and 2022. Since November 2024 I have been the tech lead and senior engineer, contracted through Atlantis Software Solutions. I am responsible for structuring the platform’s evolution, not only for modernizing it.</p>
+      <p>I started at GuardCenter as an intern and junior engineer between 2020 and 2022. I came back through Atlantis Software Solutions: in 2024 Atlantis built GuardCenter’s customer portal in-house, with Ana Carolina Torchia, Atlantis’s co-founder, as product owner. In early 2025 I joined the GuardCenter team. As tech lead and senior engineer, contracted through Atlantis since November 2024, I am responsible for structuring the platform’s evolution, not only for modernizing it.</p>
       <h2>What the work covers</h2>
       <ul>
         <li>New customer-facing products that help GuardCenter serve more clients and open new sales channels, starting with a standalone customer portal in Next.js and TypeScript, with domain and data ownership defined between the portal and the SGC.</li>
