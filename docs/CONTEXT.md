@@ -6,7 +6,7 @@ Facts approved by the owner for this portfolio, and the rules for publishing the
 
 Elisson Guímel da Silva, Senior Software Engineer, based in Recife, Brazil. Co-founder, principal software engineer and tech lead of Atlantis Software Solutions. Stack focus: Ruby on Rails, TypeScript, cloud and DevSecOps, applied agentic AI.
 
-Atlantis co-founder: Ana Carolina Torchia, CFO, Elisson's wife. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for GuardCenter's customer portal.
+Atlantis co-founder: Ana Carolina Torchia, CFO, Elisson's wife. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for GuardCenter's customer portal. Her LinkedIn (https://www.linkedin.com/in/ana-carolina-torchia/) is linked from her name on About.
 
 Brand origin: Atlantis comes from the founders' two passions, the ocean and nature, and antiquity, myths and relics. That is why the first projects focused on the environment.
 

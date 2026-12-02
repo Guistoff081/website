@@ -120,11 +120,15 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
   end
 
   test "the about page names the co-founder as the author's wife" do
+    profile = "a[href='https://www.linkedin.com/in/ana-carolina-torchia/']"
+
     get about_path
-    assert_match "co-founded Atlantis with my wife, Ana Carolina Torchia,", response.body
+    assert_match "co-founded Atlantis with my wife, <a", response.body
+    assert_select profile, "Ana Carolina Torchia"
 
     get about_path(locale: "pt-br")
-    assert_match "Fundei a Atlantis com minha esposa, Ana Carolina Torchia,", response.body
+    assert_match "Fundei a Atlantis com minha esposa, <a", response.body
+    assert_select profile, "Ana Carolina Torchia"
   end
 
   test "the writing archive paginates only published records" do
