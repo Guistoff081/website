@@ -45,3 +45,8 @@ Template:
 - Changed: added public career context to the existing ProfilePage data, links from the bio to the résumé, case studies and contact, and a small experimental `/llms.txt`.
 - Verified: 24 Rails tests and RuboCop. The text endpoint uses canonical URLs and expires after one hour.
 - Pending / next: review and approval before publication. Compare citation quality and qualified referrals against the baseline.
+
+## 2026-12-02 · Claude Code (Claude Opus 5.5) · PR #23 → `d6d2284`, docs/deploy-d6d2284
+- Changed: reviewed Codex's discovery pilot (#23) and, with the owner's approval, merged and deployed it. STATUS updated.
+- Verified: 24 tests, RuboCop and seed in WSL; CI green; Coolify deploy; production smoke with no failures; `/llms.txt` returns 200 text/plain; the About JSON-LD has the Atlantis affiliation.
+- Pending / next: measure citations against the baseline at 30 and 60 days; first admin, storage backup, GuardCenter case.
