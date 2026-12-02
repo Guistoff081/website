@@ -1,5 +1,8 @@
-<% summary = truncate(@post.body.to_plain_text.squish, length: 155).presence || "Technical writing by Elisson Guímel." %>
+<% summary = truncate(@post.body.to_plain_text.squish, length: 155, separator: " ").presence || "Technical writing by Elisson Guímel." %>
 <% page_metadata(@post.title, summary, type: "article") %>
+<% portfolio_structured_data("BlogPosting", headline: @post.title, description: summary, url: portfolio_url,
+    mainEntityOfPage: portfolio_url, inLanguage: I18n.locale.to_s,
+    datePublished: @post.published_at.iso8601, author: portfolio_author) %>
 
 <article class="hero-abyss">
   <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

@@ -56,6 +56,9 @@ expect_text "$html" '<html lang="pt-BR"' 'Portuguese document language'
 expect_text "$html" "<link rel=\"canonical\" href=\"$canonical_origin/pt-br\">" 'Portuguese canonical URL'
 expect_text "$html" "<link rel=\"alternate\" hreflang=\"en\" href=\"$canonical_origin/\">" 'English alternate'
 expect_text "$html" "<link rel=\"alternate\" hreflang=\"x-default\" href=\"$canonical_origin/\">" 'default alternate'
+expect_text "$html" "<meta property=\"og:image\" content=\"$canonical_origin/brand/social-pt-br.png\">" 'Portuguese share image'
+expect_text "$html" '<meta name="twitter:card" content="summary_large_image">' 'large share card'
+expect_text "$html" '<link rel="icon" href="/favicon-96.png"' 'branded favicon'
 if [[ $html =~ href=\"(/assets/[^\"[:space:]]+\.css)\" ]]; then
   expect_status "${BASH_REMATCH[1]}" 200
 else
@@ -63,6 +66,11 @@ else
   exit 1
 fi
 echo "PASS localized metadata and stylesheet"
+
+for asset in /favicon.ico /favicon-96.png /apple-touch-icon.png /brand/social-en.png /brand/social-pt-br.png; do
+  expect_status "$asset" 200
+done
+echo "PASS favicon, Apple icon and both social cards"
 
 case_html=$(request --fail "$origin/cases/cesar-hp-rd")
 expect_text "$case_html" "employed by CESAR" "CESAR employment attribution"

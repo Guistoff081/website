@@ -13,6 +13,10 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
 
     get resume_path
     assert_select "a[href='/resume.pdf']", count: 0
+    assert_select "link[rel=icon][href='/favicon-96.png'][sizes='96x96']", count: 1
+    assert_select "link[rel=apple-touch-icon][href='/apple-touch-icon.png']", count: 1
+    assert_select "meta[property='og:image'][content='https://guistoff081.dev/brand/social-en.png']", count: 1
+    assert_select "meta[name='twitter:card'][content=summary_large_image]", count: 1
   end
 
   test "published cases have a detail page and drafts are private" do
@@ -40,6 +44,12 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", posts(:one).title
     assert_select "meta[property='og:type'][content=article]"
+    assert_select "script[type='application/ld+json']", count: 1 do |nodes|
+      article = JSON.parse(nodes.first.content)
+      assert_equal "BlogPosting", article.fetch("@type")
+      assert_equal posts(:one).title, article.fetch("headline")
+      assert_equal "Elisson Guímel", article.dig("author", "name")
+    end
 
     [ posts(:two).slug, "scheduled-piece" ].each do |slug|
       get post_path(slug)
@@ -55,6 +65,9 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Engenheiro de Software Sênior"
     assert_select "link[rel=canonical][href='https://guistoff081.dev/pt-br']"
     assert_select "link[rel=alternate][hreflang=en][href='https://guistoff081.dev/']"
+    assert_select "meta[property='og:image'][content='https://guistoff081.dev/brand/social-pt-br.png']", count: 1
+    assert_select "meta[property='og:locale'][content=pt_BR]", count: 1
+    assert_select "meta[property='og:locale:alternate'][content=en_US]", count: 1
     assert_select "a[href='/pt-br/resume']", minimum: 1
 
     get "/pt-br/resume"
@@ -65,6 +78,15 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
 
     get resume_path
     assert_select "link[rel=alternate][hreflang='pt-BR'][href='https://guistoff081.dev/pt-br/resume']"
+
+    get about_path(locale: "pt-br")
+    assert_select "title", "Sobre | Elisson Guímel"
+    assert_select "script[type='application/ld+json']", count: 1 do |nodes|
+      profile = JSON.parse(nodes.first.content)
+      assert_equal "ProfilePage", profile.fetch("@type")
+      assert_equal "Person", profile.dig("mainEntity", "@type")
+      assert_equal "https://guistoff081.dev/pt-br/about", profile.fetch("url")
+    end
   end
 
   test "the writing archive paginates only published records" do

@@ -23,4 +23,26 @@ module ApplicationHelper
     content_for :canonical, portfolio_url(path)
     nil
   end
+
+  def portfolio_social_image_url
+    language = I18n.locale == :"pt-BR" ? "pt-br" : "en"
+    portfolio_url("/brand/social-#{language}.png")
+  end
+
+  def portfolio_author
+    profile_url = portfolio_url(about_path(locale: nil))
+    {
+      "@type" => "Person",
+      "@id" => "#{profile_url}#person",
+      "name" => "Elisson Guímel",
+      "url" => profile_url,
+      "sameAs" => [ "https://www.linkedin.com/in/elisson-g/", "https://github.com/Guistoff081" ]
+    }
+  end
+
+  def portfolio_structured_data(type, **properties)
+    data = { "@context" => "https://schema.org", "@type" => type, **properties }
+    content_for :structured_data, tag.script(ERB::Util.json_escape(data.to_json).html_safe, type: "application/ld+json")
+    nil
+  end
 end
