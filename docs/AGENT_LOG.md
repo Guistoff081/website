@@ -40,3 +40,8 @@ Template:
 - Changed: payment integrations corrected (#19), "my wife" with Ana Carolina's LinkedIn on About and the résumé (#20), WhatsApp contact (#21). #21 conflicted with #20 in `application_helper.rb`; both helpers were kept.
 - Verified: `db:seed`, 23 tests and RuboCop in WSL, CI green, Coolify deploy with seed, production smoke and content checks.
 - Pending / next: first admin, storage backup. Codex owns the editorial flow (GUI-P1-001) and the GuardCenter case outline (GUI-P1-002).
+
+## 2026-12-02 · Codex · feat/ai-discovery-pilot
+- Changed: added public career context to the existing ProfilePage data, links from the bio to the résumé, case studies and contact, and a small experimental `/llms.txt`.
+- Verified: 24 Rails tests and RuboCop. The text endpoint uses canonical URLs and expires after one hour.
+- Pending / next: review and approval before publication. Compare citation quality and qualified referrals against the baseline.

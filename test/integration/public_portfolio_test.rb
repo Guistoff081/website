@@ -115,8 +115,26 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
       profile = JSON.parse(nodes.first.content)
       assert_equal "ProfilePage", profile.fetch("@type")
       assert_equal "Person", profile.dig("mainEntity", "@type")
+      assert_equal "https://guistoff081.dev/about#person", profile.dig("mainEntity", "@id")
+      assert_equal "Engenheiro de Software Sênior", profile.dig("mainEntity", "jobTitle")
+      assert_includes profile.dig("mainEntity", "knowsAbout"), "Ruby on Rails"
+      assert_equal "https://atlantissoftwaresolutions.com.br/#organization", profile.dig("mainEntity", "affiliation", "@id")
       assert_equal "https://guistoff081.dev/pt-br/about", profile.fetch("url")
     end
+    assert_select "a[href='/pt-br/resume']", text: "Currículo"
+    assert_select "a[href='/pt-br/contact']", text: I18n.t("portfolio.home.cta_contact", locale: :"pt-BR")
+  end
+
+  test "llms.txt directs readers to the public profile and work" do
+    host! "alternate.example.com"
+
+    get "/llms.txt"
+    assert_response :success
+    assert_equal "text/plain", response.media_type
+    assert_match(/\bmax-age=3600\b/, response.headers.fetch("Cache-Control"))
+    assert_match "https://guistoff081.dev/pt-br/about", response.body
+    assert_match "https://guistoff081.dev/cases", response.body
+    assert_match "https://guistoff081.dev/contact", response.body
   end
 
   test "the about page names the co-founder as the author's wife" do

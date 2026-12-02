@@ -26,5 +26,6 @@ Rails.application.routes.draw do
   resources :cases, controller: "case_studies", param: :slug, only: %i[index show]
   resources :posts, param: :slug, only: %i[index show]
   get "robots.txt", to: "sitemaps#robots", defaults: { format: :text }, as: :robots
+  get "llms.txt", to: "sitemaps#llms", defaults: { format: :text }, as: :llms
   get "sitemap.xml", to: "sitemaps#show", defaults: { format: :xml }, as: :sitemap
 end

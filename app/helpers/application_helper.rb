@@ -1,5 +1,6 @@
 module ApplicationHelper
   ATLANTIS_URL = "https://atlantissoftwaresolutions.com.br".freeze
+  PORTFOLIO_CORE_TOOLS = [ "Ruby on Rails", "TypeScript", "React", "PostgreSQL", "AWS", "Docker" ].freeze
 
   def portfolio_url(path = request.path)
     "https://#{Rails.configuration.x.portfolio.canonical_host}#{path}"
@@ -47,6 +48,10 @@ module ApplicationHelper
     portfolio_url("/brand/social-#{language}.png")
   end
 
+  def portfolio_core_tools
+    PORTFOLIO_CORE_TOOLS
+  end
+
   def portfolio_author
     profile_url = portfolio_url(about_path(locale: nil))
     {
@@ -56,6 +61,21 @@ module ApplicationHelper
       "url" => profile_url,
       "sameAs" => [ "https://www.linkedin.com/in/elisson-g/", "https://github.com/Guistoff081" ]
     }
+  end
+
+  def portfolio_profile
+    portfolio_author.merge(
+      "alternateName" => "Guistoff081",
+      "description" => t("portfolio.about.intro"),
+      "jobTitle" => t("portfolio.home.title"),
+      "knowsAbout" => portfolio_core_tools,
+      "affiliation" => {
+        "@type" => "Organization",
+        "@id" => "#{atlantis_url}/#organization",
+        "name" => "Atlantis Software Solutions",
+        "url" => "#{atlantis_url}/"
+      }
+    )
   end
 
   def portfolio_structured_data(type, **properties)
