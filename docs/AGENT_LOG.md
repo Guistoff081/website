@@ -30,3 +30,8 @@ Template:
 - Changed: GuardCenter timeline (portal built in-house by Atlantis in 2024 with Ana Carolina as product owner; Elisson in the GuardCenter team since early 2025), Ana Carolina's bio names GuardCenter's portal; on the portfolio also the co-founder title, the brand origin on About, Reef and Fiscalixo on /projects, and EcoQuantum = Recarbon.
 - Verified: see the pull request.
 - Pending / next: owner approval of the wording, then merge and deploy.
+
+## 2026-12-02 · Claude Code (Claude Opus 5.5) · PR #17 → `62b8303`
+- Changed: deployed the content update and the multi-agent docs (PR #17, merged by the owner).
+- Verified: CI green on the merged commits, Coolify deploy with `db:seed`, production smoke.
+- Pending / next: first admin, storage backup, maybe the landing's motion treatment here too.
