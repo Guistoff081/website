@@ -1,7 +1,7 @@
 <nav aria-label="<%= t("portfolio.nav.label") %>" class="navbar nav-abyss sticky top-0 z-50 border-b print:hidden">
-  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-    <%= link_to root_path(locale: params[:locale]), class: "btn btn-ghost", aria: { label: t("portfolio.nav.home") } do %>
-      <span class="brand-wave"><span class="cut">Guistoff</span><span class="id">081</span></span>
+  <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-1 sm:flex-nowrap sm:gap-4 sm:px-6 lg:px-8">
+    <%= link_to root_path(locale: params[:locale]), class: "btn btn-ghost max-sm:px-1.5", aria: { label: t("portfolio.nav.home") } do %>
+      <span class="brand-wave max-sm:text-xs"><span class="cut">Guistoff</span><span class="id">081</span></span>
     <% end %>
 
     <% links = [["work", cases_path], ["writing", posts_path], ["about", about_path(locale: params[:locale])], ["resume", resume_path(locale: params[:locale])], ["contact", contact_path(locale: params[:locale])]] %>
@@ -12,7 +12,7 @@
     </ul>
 
     <details class="dropdown dropdown-end md:hidden">
-      <summary class="btn btn-ghost"><%= t("portfolio.nav.menu") %></summary>
+      <summary class="btn btn-ghost max-sm:px-1"><%= t("portfolio.nav.menu") %></summary>
       <ul class="menu dropdown-content mt-3 w-48 rounded-box border border-base-300 bg-base-200 p-2 shadow">
         <% links.each do |label, path| %>
           <li><%= link_to t("portfolio.nav.#{label}"), path, aria: { current: ("page" if current_page?(path)) } %></li>
@@ -22,9 +22,9 @@
 
     <% languages = portfolio_language_paths %>
     <% if I18n.locale == :"pt-BR" %>
-      <%= link_to "English", languages.fetch(:en), class: "btn btn-ghost btn-sm", lang: "en", hreflang: "en" %>
+      <%= link_to "English", languages.fetch(:en), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "en", hreflang: "en" %>
     <% else %>
-      <%= link_to "Português", languages&.fetch(:"pt-BR") || root_path(locale: "pt-br"), class: "btn btn-ghost btn-sm", lang: "pt-BR", hreflang: "pt-BR" %>
+      <%= link_to "Português", languages&.fetch(:"pt-BR") || root_path(locale: "pt-br"), class: "btn btn-ghost btn-sm max-sm:px-1.5", lang: "pt-BR", hreflang: "pt-BR" %>
     <% end %>
   </div>
 </nav>
