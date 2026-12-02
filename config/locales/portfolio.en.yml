@@ -29,7 +29,7 @@ en:
       meta: "About Elisson Guímel, a senior software engineer working on production software, cloud and applied AI."
       intro: "Senior software engineer, tech lead and co-founder of Atlantis Software Solutions."
       how: "How I work"
-      experience: "I’ve worked with Ruby on Rails in production since 2020. My experience includes security and logistics operations, credit and payment platforms, public-sector systems, omnichannel customer service, enterprise R&D, DevSecOps, and applied AI. Since 2022 most of my client work has been contracted through Atlantis, where I act as principal engineer and technical lead. I co-founded Atlantis with Ana Carolina Torchia, out of two passions we share: the ocean and nature, and antiquity, its myths and relics. That is where the name comes from, and why our first projects were environmental proofs of concept."
+      experience_html: "I’ve worked with Ruby on Rails in production since 2020. My experience includes security and logistics operations, credit and payment platforms, public-sector systems, omnichannel customer service, enterprise R&D, DevSecOps, and applied AI. Since 2022 most of my client work has been contracted through Atlantis, where I act as principal engineer and technical lead. I co-founded Atlantis with my wife, %{ana}, out of two passions we share: the ocean and nature, and antiquity, its myths and relics. That is where the name comes from, and why our first projects were environmental proofs of concept."
       approach: "I start by understanding the system and the workflows people rely on. I design for incremental change, validate behavior with tests, and use production signals to evaluate what changed."
       agents: "I use AI agents for code exploration, testing, and bounded changes. I define what they can access and how their work will be verified, and review the changes before they ship."
       tools: "Core tools"
@@ -63,7 +63,7 @@ en:
           title: "Co-founder · Principal Software Engineer & Tech Lead"
           period: "Feb 2022 – present"
           points:
-            - "Co-founded, with Ana Carolina Torchia (CFO), a software engineering and technical consulting company that works as an extension of client teams."
+            - "Co-founded, with my wife Ana Carolina Torchia (CFO), a software engineering and technical consulting company that works as an extension of client teams."
             - "Lead every engagement as principal engineer, from scope and architecture to deployment and production support."
             - "Build Atlantis products such as SaberPay and Step for private schools, and proofs of concept such as Fiscalixo and Reef."
         - company: "RW Interactive"

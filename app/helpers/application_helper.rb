@@ -9,6 +9,17 @@ module ApplicationHelper
     ATLANTIS_URL
   end
 
+  # Ana Carolina Torchia's public profile. Set it to her LinkedIn URL to turn
+  # her name on the About page into a link; nil renders plain text.
+  ANA_CAROLINA_PROFILE_URL = nil
+
+  def ana_carolina_name
+    name = "Ana Carolina Torchia"
+    return name unless ANA_CAROLINA_PROFILE_URL
+
+    link_to name, ANA_CAROLINA_PROFILE_URL, class: "link link-primary", target: "_blank", rel: "noopener"
+  end
+
   def portfolio_language_paths
     return unless controller_name == "pages"
 

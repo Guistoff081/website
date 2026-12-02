@@ -119,6 +119,14 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the about page names the co-founder as the author's wife" do
+    get about_path
+    assert_match "co-founded Atlantis with my wife, Ana Carolina Torchia,", response.body
+
+    get about_path(locale: "pt-br")
+    assert_match "Fundei a Atlantis com minha esposa, Ana Carolina Torchia,", response.body
+  end
+
   test "the writing archive paginates only published records" do
     11.times do |index|
       Post.create!(title: "Test article #{index}", slug: "test-article-#{index}", published_at: index.hours.ago)
