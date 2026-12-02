@@ -6,7 +6,7 @@ Facts approved by the owner for this portfolio, and the rules for publishing the
 
 Elisson Guímel da Silva, Senior Software Engineer, based in Recife, Brazil. Co-founder, principal software engineer and tech lead of Atlantis Software Solutions. Stack focus: Ruby on Rails, TypeScript, cloud and DevSecOps, applied agentic AI.
 
-Atlantis co-founder: Ana Carolina Torchia, CFO. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for a client's customer portal.
+Atlantis co-founder: Ana Carolina Torchia, CFO. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for GuardCenter's customer portal.
 
 Brand origin: Atlantis comes from the founders' two passions, the ocean and nature, and antiquity, myths and relics. That is why the first projects focused on the environment.
 
@@ -14,7 +14,7 @@ Brand origin: Atlantis comes from the founders' two passions, the ocean and natu
 
 Engagements contracted through the Atlantis CNPJ show the "Contracted through Atlantis Software Solutions" badge on the résumé and say so in the case study:
 
-- GuardCenter: tech lead and senior engineer since November 2024. The Atlantis engagement started in 2024 with the customer portal, built in-house by Atlantis; Elisson joined the GuardCenter team in early 2025.
+- GuardCenter: tech lead and senior engineer, contracted through Atlantis since November 2024. The engagement started in 2024 with the customer portal, built in-house by Atlantis with Ana Carolina as product owner; Elisson joined the GuardCenter team in early 2025.
 - RW Interactive (2025–2026), Roadmapps · Bora Impactar (2024–2025), ClassePay, now NovoSaque (2024), Nobe Sistemas (2023–2024), CreditCorpBR (2022–2023).
 
 Direct employment (CLT), never shown as Atlantis work:
@@ -23,7 +23,7 @@ Direct employment (CLT), never shown as Atlantis work:
 - WTF Tecnologia (2024).
 - GuardCenter internship and junior role (2020–2022).
 
-EcoQuantum and Recarbon are the same body of work, built inside CESAR during Elisson's CLT period. The portfolio lists EcoQuantum on the projects page. The landing page presents Recarbon among Atlantis's first projects in Ana Carolina's bio.
+EcoQuantum and Recarbon are the same body of work, built inside CESAR during Elisson's CLT period. The portfolio lists EcoQuantum (also known as Recarbon) on the projects page, and Reef and Fiscalixo among the Atlantis projects. The landing page presents Recarbon among Atlantis's first projects in Ana Carolina's bio.
 
 ## Atlantis products
 

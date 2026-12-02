@@ -25,3 +25,8 @@ Template:
 - Changed: AGENTS.md replaces the old agents.md and CLAUDE.md content; CLAUDE.md imports it; added docs/CONTEXT.md, docs/STATUS.md and this log; README seed note corrected.
 - Verified: docs only.
 - Pending / next: none.
+
+## 2026-12-02 · Claude Code (Claude Opus 5.5) · docs/agent-context (content update)
+- Changed: GuardCenter timeline (portal built in-house by Atlantis in 2024 with Ana Carolina as product owner; Elisson in the GuardCenter team since early 2025), Ana Carolina's bio names GuardCenter's portal; on the portfolio also the co-founder title, the brand origin on About, Reef and Fiscalixo on /projects, and EcoQuantum = Recarbon.
+- Verified: see the pull request.
+- Pending / next: owner approval of the wording, then merge and deploy.
