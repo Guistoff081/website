@@ -29,6 +29,10 @@ EcoQuantum and Recarbon are the same body of work, built inside CESAR during Eli
 
 SaberPay (multi-tenant financial management for small private schools), Step (biometric attendance with a Raspberry Pi bridge) and EduFin. They were built for a pilot school. Refer to it as "a pilot school" unless the owner approves naming schools.
 
+## Public contact
+
+Email, LinkedIn, GitHub and WhatsApp (+55 81 98572-4594, Elisson's personal number, published at his request on 2026-12-02). The contact page and the footer link to `https://wa.me/5581985724594` with a greeting in the current language (`whatsapp_url`).
+
 ## Publication rules
 
 - Do not invent clients, metrics, testimonials or outcomes. Use only figures already published: 45% → 98% test coverage at CreditCorpBR and 150,000+ monthly transactions at ClassePay.
