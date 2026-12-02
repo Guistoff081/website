@@ -6,7 +6,7 @@ Facts approved by the owner for this portfolio, and the rules for publishing the
 
 Elisson Guímel da Silva, Senior Software Engineer, based in Recife, Brazil. Co-founder, principal software engineer and tech lead of Atlantis Software Solutions. Stack focus: Ruby on Rails, TypeScript, cloud and DevSecOps, applied agentic AI.
 
-Atlantis co-founder: Ana Carolina Torchia, CFO. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for GuardCenter's customer portal.
+Atlantis co-founder: Ana Carolina Torchia, CFO, Elisson's wife. She runs finance, contracts, legal matters and the company's organization. Earlier she managed the team's first projects (Reef, Recarbon, Fiscalixo) and acted as product owner for GuardCenter's customer portal. Her LinkedIn (https://www.linkedin.com/in/ana-carolina-torchia/) is linked from her name on About.
 
 Brand origin: Atlantis comes from the founders' two passions, the ocean and nature, and antiquity, myths and relics. That is why the first projects focused on the environment.
 
@@ -34,7 +34,7 @@ SaberPay (multi-tenant financial management for small private schools), Step (bi
 - Do not invent clients, metrics, testimonials or outcomes. Use only figures already published: 45% → 98% test coverage at CreditCorpBR and 150,000+ monthly transactions at ClassePay.
 - RW Interactive incident: describe it generically. Do not name the affected client and do not describe the attack vector.
 - Do not name colleagues, professors, commercial partners or contractors.
-- Do not mention the founders' family members.
+- Elisson and Ana Carolina are married; the owner asked (2026-12-02) to say so on both sites ("my wife" on About and on the Atlantis résumé role). Do not mention any other family member.
 - Do not publish personal photographs without the owner's approval.
 - Any new public claim or change in how a role is attributed needs the owner's approval before it is merged.
 

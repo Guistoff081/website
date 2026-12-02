@@ -29,7 +29,7 @@ pt-BR:
       meta: "Conheça Elisson Guímel, engenheiro de software sênior com experiência em sistemas em produção, cloud e IA aplicada."
       intro: "Engenheiro de software sênior, líder técnico e cofundador da Atlantis Software Solutions."
       how: "Como trabalho"
-      experience: "Trabalho com Ruby on Rails em produção desde 2020. Minha experiência inclui operações de segurança e logística, plataformas de crédito e pagamento, sistemas para o setor público, atendimento omnichannel, P&D corporativo, DevSecOps e IA aplicada. Desde 2022, a maior parte dos meus trabalhos para clientes é contratada via Atlantis, onde atuo como engenheiro principal e líder técnico. Fundei a Atlantis com a Ana Carolina Torchia a partir de duas paixões que dividimos: o oceano e a natureza, e a antiguidade, com seus mitos e relíquias. Daí vem o nome, e por isso nossos primeiros projetos foram provas de conceito ambientais."
+      experience_html: "Trabalho com Ruby on Rails em produção desde 2020. Minha experiência inclui operações de segurança e logística, plataformas de crédito e pagamento, sistemas para o setor público, atendimento omnichannel, P&D corporativo, DevSecOps e IA aplicada. Desde 2022, a maior parte dos meus trabalhos para clientes é contratada via Atlantis, onde atuo como engenheiro principal e líder técnico. Fundei a Atlantis com minha esposa, %{ana}, a partir de duas paixões que dividimos: o oceano e a natureza, e a antiguidade, com seus mitos e relíquias. Daí vem o nome, e por isso nossos primeiros projetos foram provas de conceito ambientais."
       approach: "Começo pelo sistema e pelos fluxos de que as pessoas dependem. Planejo mudanças incrementais, valido o comportamento com testes e acompanho os sinais de produção para avaliar o que mudou."
       agents: "Uso agentes de IA para explorar código, apoiar testes e executar mudanças delimitadas. Defino o que podem acessar, como o trabalho será verificado e reviso as alterações antes da publicação."
       tools: "Ferramentas principais"
@@ -63,7 +63,7 @@ pt-BR:
           title: "Cofundador · Engenheiro de Software Principal & Tech Lead"
           period: "fev 2022 – atual"
           points:
-            - "Fundei, com a Ana Carolina Torchia (CFO), uma empresa de engenharia de software e consultoria técnica que atua como extensão dos times dos clientes."
+            - "Fundei, com minha esposa, Ana Carolina Torchia (CFO), uma empresa de engenharia de software e consultoria técnica que atua como extensão dos times dos clientes."
             - "Lidero cada trabalho como engenheiro principal, do escopo e da arquitetura até o deploy e o suporte em produção."
             - "Desenvolvo os produtos da Atlantis, como o SaberPay e o Step, para escolas privadas, e provas de conceito como o Fiscalixo e o Reef."
         - company: "RW Interactive"
