@@ -171,4 +171,13 @@ class PublicPortfolioTest < ActionDispatch::IntegrationTest
     assert_not_includes urls, "https://guistoff081.dev#{post_path(posts(:two).slug)}"
     assert urls.all? { |url| url.start_with?("https://guistoff081.dev/") }
   end
+
+  test "the contact page and footer offer WhatsApp with a localized greeting" do
+    get contact_path
+    assert_select "main a[href=?]", "https://wa.me/5581985724594?text=Hi%20Elisson%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20talk.", text: "WhatsApp"
+    assert_select "footer a[href^='https://wa.me/5581985724594']", text: "WhatsApp"
+
+    get contact_path(locale: "pt-br")
+    assert_select "main a[href^='https://wa.me/5581985724594?text=Ol%C3%A1']", text: "WhatsApp"
+  end
 end

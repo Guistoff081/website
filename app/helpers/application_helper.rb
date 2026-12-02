@@ -9,6 +9,13 @@ module ApplicationHelper
     ATLANTIS_URL
   end
 
+  WHATSAPP_NUMBER = "5581985724594".freeze
+
+  # WhatsApp chat with a greeting in the current language.
+  def whatsapp_url
+    "https://wa.me/#{WHATSAPP_NUMBER}?text=#{ERB::Util.url_encode(t("portfolio.contact.whatsapp_message"))}"
+  end
+
   # Ana Carolina Torchia's LinkedIn profile, which turns
   # her name on the About page into a link; nil renders plain text.
   ANA_CAROLINA_PROFILE_URL = "https://www.linkedin.com/in/ana-carolina-torchia/".freeze

@@ -10,6 +10,7 @@
           <h2 class="card-title text-secondary"><%= t("portfolio.contact.direct") %></h2>
           <div class="flex flex-wrap gap-3">
             <%= mail_to "elissong.silva2505@gmail.com", "Email", class: "btn btn-primary btn-soft" %>
+            <%= link_to "WhatsApp", whatsapp_url, class: "btn btn-primary btn-outline", target: "_blank", rel: "noopener" %>
             <%= link_to "LinkedIn", "https://www.linkedin.com/in/elisson-g/", class: "btn btn-outline btn-secondary" %>
             <%= link_to "GitHub", "https://github.com/Guistoff081", class: "btn btn-ghost" %>
           </div>
